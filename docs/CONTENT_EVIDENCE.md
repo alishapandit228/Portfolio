@@ -1,0 +1,23 @@
+# Content evidence and maintenance
+
+The owner confirmed the existing résumé PDF is current. Education values are preserved: CGPA 7.54, Class XII 70%, Class X 82%. No newer official transcript was supplied. The owner confirmed both OCI 2025 Foundations Associate and IBM AI Fundamentals; certificate IDs and completion dates were not supplied.
+
+Thiranex title, dates and certificate ID come from the original résumé. No task documentation was available, so no duties, technologies or impact metrics were added.
+
+Project implementation review (public repositories):
+- [DeployHub](https://github.com/alishapandit228/DeployHub/tree/239dc6f247a5b6dd5ded12fadaf792d9b8c61863)
+- [LabQuest](https://github.com/alishapandit228/LabQuest/tree/af5d76da7c50018df62c4d24e343f257bd40ce9f)
+- [ai_resume_analyser](https://github.com/alishapandit228/ai_resume_analyser/tree/10103a469c4a2728ccc57f4cf700edcdd0a0fe53)
+
+DeployHub: README, worker/tasks.py and worker/source.py confirm BuildKit builds, deployment states, candidate health checks and Caddy routing.
+LabQuest: README, backend/app/api/routes/portal.py, services/assignments.py, services/sandbox.py and tests confirm portal/attendance/grading code; live sandbox acceptance remains pending per its README.
+Resolve: app/services/parser.py, matcher.py and ats.py confirm PDF/DOCX parsing, TF-IDF and weighted rules. Scores are heuristic, not an employer ATS result.
+Arogya Caller: only the existing owner-confirmed résumé description is published. No source link or private source material is included. Individual contribution wording is based on that résumé, supported by the owner's project repositories; team contribution history was not independently audited.
+
+## Rebuild the résumé
+
+Install `reportlab>=4.4,<5` in a local Python environment, then run `python scripts/build_resume.py`. Shared facts, skills and project order come from content/portfolio.json. Project résumé bullets live in the builder for concise one-page formatting. Check the PDF remains one page, extractable and readable after edits. Fonts are embedded from ReportLab's bundled Vera family. The public view and download both use frontend/public/media/resume.pdf.
+
+## Publishing
+
+Blog promotion and its dock link appear only when a real article is published. Direct blog routes remain supported. The contact form is disabled until SMTP_HOST, MAIL_FROM and MAIL_TO are configured; use a TLS-enabled SMTP service with backend-only credentials and verify actual delivery before relying on it. Email and LinkedIn links use owner-supplied addresses. No public live project deployments are claimed. Certifications remain on the résumé; the removed Certificates portfolio section stays removed.

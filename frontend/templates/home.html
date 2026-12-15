@@ -9,13 +9,12 @@
 <h1 class="hero-name">ALISHA<br><em>PANDIT.</em>
 </h1>
 <p class="tagline">{{ p.tagline }}</p>
-<p class="lede">Hi, I’m <strong>{{ p.name }}</strong>, an {{ p.title|lower }} exploring the infrastructure behind the applications we use.</p>
-<div class="actions"><a class="btn primary" href="#projects">Explore projects <span>↗</span></a><a class="btn" href="/resume" target="_blank" rel="noopener noreferrer">View résumé <span>↗</span></a>
+<p class="hero-role">{{ p.title }} · B.E. Information Science and Engineering</p>
+<p class="lede">{{ p.summary }}</p>
+<div class="actions"><a class="btn primary" href="#projects">View Projects <span><svg class="link-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a><a class="btn" href="/resume" target="_blank" rel="noopener noreferrer">View résumé <span><svg class="link-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
 </div>
+<div class="choices hero-links"><a href="{{ p.github }}">GitHub <svg class="link-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="{{ p.linkedin }}">LinkedIn <svg class="link-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="mailto:{{ p.email }}">Email <svg class="link-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
 <div class="hero-profile"><img src="{{ p.portrait or '/art/seal.svg' }}" alt="{{ p.name if p.portrait else '' }}"><span>{{ p.name if p.portrait else 'Portrait placeholder' }}</span>
-{% if p.linkedin %}
-<a href="{{ p.linkedin }}">LinkedIn ↗</a>
-{% endif %}
 </div>
 </div>
 <figure class="atlas">
@@ -49,9 +48,10 @@
 <div class="art a{{ loop.index }}"><span class="fig">FIG. 0{{ loop.index }}</span><img loading="lazy" src="/art/{{ item.art }}.svg" alt="">
 </div>
 <div class="cardbody"><small>{{ item.status }}</small>
-<h3>{{ item.name }} <span>↗</span>
+<h3>{{ item.name }} <span><svg class="link-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
 </h3>
 <p>{{ item.summary }}</p>
+<p class="contribution"><strong>My contribution</strong> · {{ item.contribution }}</p>
 <div class="tags">
 {% for t in item.stack %}
 <b>{{ t }}</b>
@@ -91,7 +91,7 @@
 <div class="eyebrow"><i></i> SKILLS ARCHITECTURE</div>
 <h2>From code<br><em>to cloud.</em>
 </h2>
-<p>Select a technology to explore how it fits into my learning journey.</p>
+<p>Project experience, basic familiarity and current learning are labelled separately. Select a technology for context.</p>
 <h3>Currently learning</h3>
 {% for l in p.learning %}
 <details>
@@ -101,7 +101,7 @@
 <p>Completed · {{ m }}</p>
 {% endfor %}
 {% for k,v in l.resources.items() %}
-<a href="{{ v }}">{{ k }} ↗</a>
+<a href="{{ v }}">{{ k }} <svg class="link-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
 {% endfor %}
 </details>
 {% endfor %}
@@ -111,7 +111,7 @@
 <div class="layer"><small>0{{ loop.index }} / {{ layer }}</small>
 <div class="choices" data-picker>
 {% for k,v in nodes.items() %}
-<button title="{{ v }}" data-detail="{{ v }}" aria-pressed="false">{{ k }}</button>
+<button title="{{ v }}" data-detail="{{ v }}" aria-pressed="false">{{ k }}<small>{{ v.split(" - ")[0] }}</small></button>
 {% endfor %}
 <p aria-live="polite">
 </p>
@@ -162,10 +162,10 @@
 {% endfor %}
 </div>
 {% endif %}
+<div class="paper experience-card"><div class="eyebrow">EXPERIENCE</div><h3>{{ p.experience.title }} · {{ p.experience.organization }}</h3><small>{{ p.experience.dates }}</small><p>{{ p.experience.detail }}</p></div>
 <details>
-<summary>Education and participation</summary>
-<p>Information Science and Engineering · Sai Vidya Institute of Technology, Bengaluru.</p>
-<p>Hackathon participation includes education and weather prediction projects.</p>
+<summary>Education</summary>
+<p>{{ p.education.degree }} · {{ p.education.institution }} · {{ p.education.years }} · CGPA {{ p.education.cgpa }}</p>
 </details>
 </div>
 </section>
@@ -175,6 +175,7 @@
 </h2>
 <div id="github-stats" class="panel" aria-live="polite">Loading public GitHub activity…</div>
 </section>
+{% if articles %}
 <section id="blog" class="wrap journal">
 <div>
 <div class="eyebrow"><i></i> TECHNICAL BLOG</div>
@@ -183,24 +184,27 @@
 <p>
 {% if articles %}{{ articles[0].title }}{% else %}No published articles yet.{% endif %}
 </p>
-</div><a class="btn" href="/blog">Open journal ↗</a>
+</div><a class="btn" href="/blog">Open journal <svg class="link-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
 </section>
+{% endif %}
 <section id="contact" class="wrap block split">
 <div>
 <div class="eyebrow"><i></i> CONTACT</div>
 <h2>Let’s connect<br><em>beyond the clouds.</em>
 </h2><img src="/art/booth.svg" class="booth" loading="lazy" alt="Vintage pink telephone booth on a cloud">
-<div class="choices"><a href="{{ p.github }}">GitHub ↗</a>
+<div class="choices"><a href="{{ p.github }}">GitHub <svg class="link-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
 {% if p.linkedin %}
-<a href="{{ p.linkedin }}">LinkedIn ↗</a>
+<a href="{{ p.linkedin }}">LinkedIn <svg class="link-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
 {% endif %}
 {% if p.email %}
-<a href="mailto:{{ p.email }}">Email ↗</a>
+<a href="mailto:{{ p.email }}">Email <svg class="link-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
 {% endif %}
-<a href="/resume" target="_blank" rel="noopener noreferrer">Résumé ↗</a>
+<a href="/resume" target="_blank" rel="noopener noreferrer">Résumé <svg class="link-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
 </div>
 </div>
 <form id="contact-form" class="panel">
+<p class="contact-note">{{ "Send a message or email me directly." if mail_ready else "The contact form is currently unavailable. Please email me directly using the Email link." }}</p>
+{% if not mail_ready %}<fieldset disabled>{% endif %}
 <label>Your name<input required name="name" maxlength="90" autocomplete="name">
 </label>
 <label>Email address<input required name="email" type="email" maxlength="254" autocomplete="email">
@@ -208,9 +212,10 @@
 <label>Subject<input required name="subject" maxlength="140">
 </label>
 <label>Message<textarea required name="message" maxlength="4000" rows="4"></textarea>
-</label><input name="website" class="trap" tabindex="-1" aria-hidden="true" autocomplete="off"><button class="btn primary">Send message ↗</button>
+</label><input name="website" class="trap" tabindex="-1" aria-hidden="true" autocomplete="off"><button class="btn primary">Send message <svg class="link-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
 <p role="status">
 </p>
+{% if not mail_ready %}</fieldset>{% endif %}
 </form>
 </section>
 {% endblock %}

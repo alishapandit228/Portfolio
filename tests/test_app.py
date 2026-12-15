@@ -98,10 +98,25 @@ class PortfolioTests(unittest.TestCase):
         download=self.client.get("/resume/download")
         self.assertEqual(download.status_code,200)
         self.assertEqual(download.headers["content-type"],"application/pdf")
+    def test_recruiter_content_and_contact_availability(self):
+        home=self.client.get("/").text
+        self.assertNotIn('id="blog"',home)
+        self.assertNotIn('data-section="blog"',home)
+        self.assertIn('mailto:alishapandit228@gmail.com',home)
+        self.assertIn('linkedin.com/in/alisha-pandit-379a7235a/',home)
+        self.assertIn('<fieldset disabled>',home)
+        self.assertIn('CGPA 7.54',home)
+        self.assertEqual([p['slug'] for p in main.P['projects']],['deployhub','labquest','arogya-caller','ai-resume-analyser'])
+        private=self.client.get('/projects/arogya-caller').text
+        self.assertNotIn('github.com/alishapandit228/arogya',private)
+        self.assertIn('Source code and internal implementation details are not shared',private)
+        with patch.dict(os.environ,{'SMTP_HOST':'mail','MAIL_FROM':'sender@example.org','MAIL_TO':'owner@example.org'}):
+            self.assertNotIn('<fieldset disabled>',self.client.get('/').text)
+
     def test_assets_and_metadata(self):
         html=self.client.get("/projects/labquest").text
         self.assertIn('rel="canonical"',html);self.assertIn("application/ld+json",html)
-        self.assertNotIn("github.com/alishapandit228/LabQuest",html)
+        self.assertIn("github.com/alishapandit228/LabQuest",html)
         self.assertNotIn("/admin",self.client.get("/sitemap.xml").text)
         self.assertIn("noindex",self.client.get("/admin").text)
     def test_github_public_api_contract(self):
@@ -124,3 +139,4 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual(result["calendar"]["totalContributions"],2)
         self.assertEqual(result["languages"],["Python"])
         self.assertEqual(len(queried),4)
+

@@ -56,3 +56,7 @@ Edit the personal content in `content/portfolio.json`. Place Markdown articles i
 - [Security and privacy](SECURITY.md)
 - [Verification results](TEST_REPORT.md)
 - [Delivery checklist](DELIVERY.md)
+
+## Résumé and recruiter content
+
+See [content evidence and résumé rebuild instructions](docs/CONTENT_EVIDENCE.md). The one-page résumé and portfolio share profile data in `content/portfolio.json`.

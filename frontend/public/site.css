@@ -915,3 +915,15 @@ main > section.journal {
  .hero-name { font-size:clamp(64px,18vw,86px); letter-spacing:-.06em; }
  .roles-grid { grid-template-columns:1fr; }
 }
+
+/* Recruiter context follows the existing editorial palette. */
+.hero-role { color:var(--accent); font-weight:600; font-size:14px; max-width:36em; }
+.hero-links { margin:16px 0; }
+.contribution { font-size:13px; }
+.layer .choices button small { display:block; margin-top:4px; font-size:10px; }
+.experience-card { margin:24px 0; }
+#contact-form fieldset { border:0; padding:0; margin:0; min-width:0; }
+#contact-form fieldset:disabled { opacity:.65; }
+.contact-note { font-size:14px; }
+
+.link-arrow { display:inline-block; vertical-align:-.08em; flex-shrink:0; }

@@ -11,6 +11,8 @@
 <p>{{ project.solution }}</p>
 </section>
 <section>
+<h2>My contribution</h2>
+<p>{{ project.contribution }}</p>
 <h2>Implementation</h2>
 <p>{{ project.implementation }}</p>
 <ul>
@@ -45,7 +47,7 @@
 <div class="choices">
 {% for key,label in [('source','Source code'),('demo','Live demo'),('docs','Documentation')] %}
 {% if project[key] %}
-<a href="{{ project[key] }}">{{ label }} ↗</a>
+<a href="{{ project[key] }}">{{ label }} <svg class="link-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
 {% endif %}
 {% endfor %}
 </div>
@@ -93,7 +95,7 @@
 {% elif mode=='resume' %}
 {% if p.resume %}
 <iframe title="Professional résumé" src="{{ p.resume }}"></iframe>
-<div class="choices"><a href="{{ p.resume }}" target="_blank" rel="noopener noreferrer">Open PDF ↗</a><a href="/resume/download" download>Download PDF</a>
+<div class="choices"><a href="{{ p.resume }}" target="_blank" rel="noopener noreferrer">Open PDF <svg class="link-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="/resume/download" download>Download PDF</a>
 </div>
 {% else %}
 <p>The professional résumé PDF is pending publication.</p><a href="/#about">Read my background →</a>
@@ -121,7 +123,7 @@
 </script>
 {% elif mode=='status' %}
 <p>Application responding · {{ version }}</p>
-<p>Build: {{ build or 'unreported' }}. Last successful deployment: {{ deployed or 'unreported' }}.</p><a href="{{ p.github }}/girl-in-the-cloud/actions">View CI runs ↗</a>
+<p>Build: {{ build or 'unreported' }}. Last successful deployment: {{ deployed or 'unreported' }}.</p><a href="{{ p.github }}/girl-in-the-cloud/actions">View CI runs <svg class="link-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
 {% else %}
 <p>This page could not be found.</p>
 {% endif %}

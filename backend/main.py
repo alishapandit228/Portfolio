@@ -63,12 +63,12 @@ def origin(request):
 
 def render(request,title,*,template="page.html",status=200,**context):
     private=request.url.path.startswith("/admin")
-    desc=context.pop("desc",P["tagline"]+" "+P["name"]+" · "+P["title"])
+    desc=context.pop("desc",P["summary"]+" "+P["tagline"])
     canonical=origin(request)+request.url.path
     structured={"@context":"https://schema.org","@type":"WebPage","name":title,"url":canonical,"description":desc}
     if request.url.path=="/":structured["about"]={"@type":"Person","name":P["name"],"sameAs":[P["github"]]}
     if context.get("article"):structured.update({"@type":"BlogPosting","headline":title,"datePublished":context["article"]["date"]})
-    html=templates.get_template(template).render(title=title,p=P,nav=NAV,desc=desc,canonical=canonical,origin=origin(request),private=private,structured=structured,enhanced=(PUBLIC/"enhanced/scene.js").is_file(),**context)
+    html=templates.get_template(template).render(title=title,p=P,nav=[entry for entry in NAV if entry[0]!="blog" or posts()],mail_ready=bool(os.getenv("SMTP_HOST") and os.getenv("MAIL_FROM") and os.getenv("MAIL_TO")),desc=desc,canonical=canonical,origin=origin(request),private=private,structured=structured,enhanced=(PUBLIC/"enhanced/scene.js").is_file(),**context)
     if not private and status==200:svc.record(request,"view",request.url.path)
     return HTMLResponse(html,status_code=status)
 

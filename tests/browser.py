@@ -57,15 +57,15 @@ if __name__=="__main__":
             expect(page.locator("#atlas-viewer")).to_be_hidden()
         page.locator('.dock a[aria-label="Projects"]').click()
         page.locator('a.project').first.click()
-        expect(page.get_by_role("heading",name="LabQuest",exact=True)).to_be_visible()
+        expect(page.get_by_role("heading",name="DeployHub",exact=True)).to_be_visible()
         page.mouse.move(60,120)
         expect(page.locator(".cursor")).to_be_visible()
         assert page.locator("body").evaluate("el => getComputedStyle(el).cursor") == "none"
         page.goto(base+"/#about")
         page.get_by_role("button",name="Notebook").focus()
         expect(page.locator(".workspace [aria-live]")).to_contain_text("Linux")
-        page.get_by_role("button",name="Python",exact=True).click()
-        expect(page.locator(".layer").last).to_contain_text("API and data")
+        page.get_by_role("button",name="REST APIs",exact=False).click()
+        expect(page.locator(".layer").filter(has_text="Backend Development")).to_contain_text("request/response")
         page.locator("#theme").select_option("night")
         expect(page.locator("html")).to_have_attribute("data-theme","night")
         page.goto(base+"/blog");page.get_by_role("searchbox").fill("Linux")
@@ -75,10 +75,13 @@ if __name__=="__main__":
         page.screenshot(path=out/"night.png",animations="disabled")
         page.goto(base+"/#contact")
         form=page.locator("#contact-form")
-        form.get_by_label("Your name").fill("Portfolio verification")
-        form.get_by_label("Email address").fill("ci@example.test")
-        form.get_by_label("Subject").fill("Local mailbox check")
-        form.get_by_label("Message").fill("This message exercises the CI-only SMTP sink.")
+        if not os.getenv("MAILPIT_URL"):
+            expect(form.get_by_label("Your name")).to_be_disabled()
+        else:
+            form.get_by_label("Your name").fill("Portfolio verification")
+            form.get_by_label("Email address").fill("ci@example.test")
+            form.get_by_label("Subject").fill("Local mailbox check")
+            form.get_by_label("Message").fill("This message exercises the CI-only SMTP sink.")
         if os.getenv("MAILPIT_URL"):
             import json,urllib.request
             form.get_by_role("button").click()

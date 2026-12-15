@@ -4,11 +4,11 @@
   "tagline": "Soft aesthetics. Strong architecture.",
   "github": "https://github.com/alishapandit228",
   "username": "alishapandit228",
-  "linkedin": null,
-  "email": null,
-  "portrait": null,
+  "linkedin": "https://www.linkedin.com/in/alisha-pandit-379a7235a/",
+  "email": "alishapandit228@gmail.com",
+  "portrait": "/art/1000199425.png",
   "resume": "/assets/media/resume.pdf",
-  "intro": "I'm an Information Science and Engineering student at Sai Vidya Institute of Technology, Bengaluru. I like working in Python and tracing what happens between writing a program and running it in the cloud.",
+  "intro": "I'm a B.E. Information Science and Engineering student at Sai Vidya Institute of Technology (VTU), Bengaluru, graduating in 2028. I enjoy building backend systems and understanding how code becomes a running service - from APIs and databases to container builds and routing. My current direction is Cloud Engineering, supported by hands-on software projects and continued study of Linux and cloud foundations.",
   "workspace": {
     "Laptop": "Python is where my coding journey began. I practise data structures in C++.",
     "Books": "I study Information Science and Engineering at Sai Vidya Institute of Technology in Bengaluru.",
@@ -19,40 +19,58 @@
   },
   "skills": [
     [
-      "Cloud and deployment",
+      "Programming Languages",
       {
-        "Oracle Cloud": "Completed the OCI Foundations certification.",
-        "AWS": "Planned learning · cloud services and deployment."
+        "Python": "Experienced with - API and application projects.",
+        "C": "Familiar with - programming fundamentals.",
+        "C++": "Familiar with - data structures practice.",
+        "Java": "Familiar with - basic programming."
       }
     ],
     [
-      "DevOps and infrastructure",
+      "Cloud Platforms",
       {
-        "Linux": "Learning · shell, permissions and processes.",
-        "Git": "Used in project version control.",
-        "Docker": "Learning · containers and local services."
+        "Oracle Cloud": "Familiar with - OCI Foundations Associate certification; no production cloud deployment claimed."
       }
     ],
     [
-      "Backend and databases",
+      "Backend Development",
       {
-        "FastAPI": "Used in the AI Resume Analyser.",
-        "SQLite": "Used for local application data.",
-        "PostgreSQL": "Learning · relational persistence."
+        "FastAPI": "Experienced with - project APIs and request validation.",
+        "REST APIs": "Experienced with - request/response workflows."
       }
     ],
     [
-      "Frontend development",
+      "DevOps and Tools",
       {
-        "React": "Used for project interfaces.",
-        "Tailwind CSS": "Used for project styling."
+        "Git / GitHub": "Experienced with - project version control.",
+        "Docker": "Experienced with - local project builds and containers; continuing to learn operations.",
+        "Caddy": "Experienced with - DeployHub reverse proxy route switching.",
+        "Linux": "Currently learning - permissions, processes and shell tools."
       }
     ],
     [
-      "Programming foundation",
+      "Databases",
       {
-        "Python": "Used in API and data projects.",
-        "C++": "Used for data structures and algorithms."
+        "SQLite": "Experienced with - local application persistence.",
+        "PostgreSQL": "Experienced with - project schemas and persistence.",
+        "MongoDB": "Familiar with - database basics."
+      }
+    ],
+    [
+      "Web Technologies",
+      {
+        "React": "Experienced with - project interfaces.",
+        "HTML / CSS / JavaScript": "Experienced with - web interfaces.",
+        "Tailwind CSS": "Experienced with - project styling."
+      }
+    ],
+    [
+      "Computer Science Fundamentals",
+      {
+        "Data structures": "Familiar with - basic algorithms and practice.",
+        "DBMS": "Familiar with - relational data and database fundamentals.",
+        "Machine learning": "Familiar with - TF-IDF, cosine similarity and model evaluation."
       }
     ]
   ],
@@ -87,23 +105,57 @@
   ],
   "projects": [
     {
+      "slug": "deployhub",
+      "name": "DeployHub",
+      "art": "deployhub",
+      "summary": "A local deployment platform that turns approved GitHub source into Docker containers and routes traffic through Caddy.",
+      "status": "Local development platform",
+      "stack": [
+        "FastAPI",
+        "Docker BuildKit",
+        "Celery",
+        "PostgreSQL",
+        "Caddy",
+        "React"
+      ],
+      "problem": "Manual builds and routing changes make local application deployments difficult to repeat and inspect.",
+      "solution": "Connect source checkout, image building, container startup and route switching in a tracked deployment workflow.",
+      "implementation": "Celery workers run Docker Buildx builds, launch resource-configured containers, and probe a candidate route through Caddy. The main route switches after health checks; failure handling restores the previous route. This is a trusted-source local platform, not a verified public hosting service.",
+      "features": [
+        "Approved GitHub source and framework detection",
+        "Build logs and deployment state tracking",
+        "Health checks before Caddy route switching"
+      ],
+      "flow": [
+        "Approved GitHub source",
+        "BuildKit image build",
+        "Candidate container and health probe",
+        "Caddy route switch"
+      ],
+      "challenge": "Avoid routing traffic to an unhealthy candidate and preserve the previous deployment on failure.",
+      "future": "Validate more application types and deployment recovery cases.",
+      "contribution": "Built the local source-to-container workflow and a console for tracking deployment state and logs.",
+      "source": "https://github.com/alishapandit228/DeployHub"
+    },
+    {
       "slug": "labquest",
       "name": "LabQuest",
       "art": "labquest",
-      "summary": "A classroom workspace for running lab programs, grading submissions and tracking attendance.",
-      "status": "In development",
+      "summary": "A programming lab workspace for faculty assignments, student coding, test-case feedback and session attendance.",
+      "status": "In development - sandbox validation pending",
       "stack": [
-        "FastAPI",
         "React",
+        "Monaco",
+        "FastAPI",
         "PostgreSQL"
       ],
       "problem": "Checking repeated lab submissions takes time away from teaching.",
       "solution": "Bring faculty-managed tasks, a student editor and test-case feedback into one lab session.",
-      "implementation": "The project scope includes separate faculty and student workflows. No public release has been verified.",
+      "implementation": "Faculty publish assignments and manage private tests; students join classrooms, use a Monaco coding environment and view results. Attendance and grading workflows exist in code. The execution service fails closed when sandbox checks fail; secure live execution and end-to-end grading still require acceptance on a capable Docker host.",
       "features": [
-        "Classroom programs",
-        "Test-case grading",
-        "Session attendance"
+        "Faculty assignments and private test management",
+        "Student coding interface and result tracking",
+        "Session attendance and classroom permissions"
       ],
       "flow": [
         "Student editor",
@@ -111,36 +163,42 @@
         "Isolated grading worker"
       ],
       "challenge": "Keep untrusted student programs isolated and hidden test cases private.",
-      "future": "Validate the complete session workflow with a lab class."
+      "future": "Complete enforced Docker sandbox and end-to-end grading acceptance before enabling student execution.",
+      "contribution": "Developed faculty/student interfaces and API workflows for lab assignments, private tests, attendance and results.",
+      "source": "https://github.com/alishapandit228/LabQuest"
     },
     {
-      "slug": "deployhub",
-      "name": "DeployHub",
-      "art": "deployhub",
-      "summary": "An infrastructure project exploring how applications move from source code to deployment.",
-      "status": "In development",
+      "slug": "arogya-caller",
+      "name": "Arogya Caller",
+      "art": "booth",
+      "summary": "An appointment-request assistant that helps collect and validate details before saving a request.",
+      "status": "Prototype - source not shared",
       "stack": [
-        "Cloud infrastructure"
+        "FastAPI",
+        "SQLite",
+        "Ollama"
       ],
-      "problem": "Deployment steps can be difficult to inspect and repeat.",
-      "solution": "Explore a repeatable workflow from source to a running service.",
-      "implementation": "Development is tracked privately. Public implementation and hosting details are unavailable.",
+      "problem": "Appointment requests need consistent details before they can be recorded.",
+      "solution": "Guide request collection and validate the information before persistence.",
+      "contribution": "Built an appointment-request assistant with validation and local data storage, as documented in my existing résumé.",
+      "implementation": "The prototype combines a FastAPI backend, a local Ollama model and SQLite persistence. Source code and internal implementation details are not shared here. No public deployment is claimed.",
       "features": [
-        "Deployment workflow design"
+        "Guided appointment-request collection",
+        "Input validation before persistence"
       ],
       "flow": [
-        "Source",
-        "Build",
-        "Deployment"
+        "Appointment request",
+        "Validated details",
+        "Stored request"
       ],
-      "challenge": "Make individual deployment steps observable.",
-      "future": "Publish a verified architecture and deployment walkthrough."
+      "challenge": "Keep request details consistent before storage.",
+      "future": "Evaluate the prototype workflow with representative requests."
     },
     {
       "slug": "ai-resume-analyser",
-      "name": "AI Resume Analyser",
+      "name": "Resolve - AI Resume Analyzer",
       "art": "resume",
-      "summary": "A résumé analysis workspace that compares a candidate’s experience with a job description.",
+      "summary": "A résumé-to-job matching workspace that explains skill coverage and suggests a learning roadmap.",
       "status": "Public source",
       "stack": [
         "React",
@@ -149,11 +207,11 @@
       ],
       "problem": "Candidates need to understand which parts of a job description their résumé addresses.",
       "solution": "Compare résumé text and job criteria, then expose skill gaps and a learning roadmap.",
-      "implementation": "The public repository documents PDF and DOCX parsing, TF-IDF similarity, weighted scoring and a React dashboard.",
+      "implementation": "PDF/DOCX parsing feeds rule-based skill extraction and TF-IDF cosine similarity. Overall compatibility combines skills (35%), experience (20%), education (10%), projects (20%) and keywords (15%). ATS feedback is a separate heuristic score, not an employer ATS verdict.",
       "features": [
-        "ATS feedback",
-        "Job matching",
-        "Learning roadmap"
+        "PDF/DOCX parsing and job-description analysis",
+        "Weighted compatibility and separate ATS-style feedback",
+        "Skill gaps and weekly learning roadmap"
       ],
       "flow": [
         "Résumé and job description",
@@ -162,39 +220,14 @@
       ],
       "challenge": "Explain keyword coverage alongside the underlying match score.",
       "future": "Evaluate scoring against a broader sample of job descriptions.",
-      "source": "https://github.com/alishapandit228/ai_resume_analyser"
-    },
-    {
-      "slug": "saaf-bharath",
-      "name": "Saaf Bharath",
-      "art": "saaf-bharath",
-      "summary": "An air-quality prediction and awareness project connecting pollutant trends to everyday decisions.",
-      "status": "Research project",
-      "stack": [
-        "Python",
-        "Time series"
-      ],
-      "problem": "Air-quality measurements can be difficult to interpret in daily life.",
-      "solution": "Study pollutant and weather histories to forecast AQI and communicate trends.",
-      "implementation": "Research scope includes forecasting and visualization. Public model benchmarks and hosting are unverified.",
-      "features": [
-        "AQI forecasting",
-        "Pollutant trends",
-        "Health awareness"
-      ],
-      "flow": [
-        "Pollutant and weather data",
-        "Forecast model",
-        "AQI visualization"
-      ],
-      "challenge": "Account for missing observations and changes across locations.",
-      "future": "Publish a reproducible evaluation and example forecasts."
+      "source": "https://github.com/alishapandit228/ai_resume_analyser",
+      "contribution": "Built the résumé parsing, matching and feedback workflow with a React dashboard and FastAPI backend."
     }
   ],
   "roles": [
     {
       "organization": "IEEE ITS Student Branch",
-      "position": "Vice Chair"
+      "position": "Student Branch Chapter Vice Chair"
     },
     {
       "organization": "Google",
@@ -208,5 +241,27 @@
       "result": "Top 5 Finalist",
       "organizer": "Global Institute of Technology"
     }
-  ]
+  ],
+  "summary": "Information Science and Engineering student building backend applications and local deployment workflows with Python, FastAPI and Docker. Interested in cloud infrastructure, deployment automation and software engineering.",
+  "education": {
+    "degree": "B.E. Information Science and Engineering",
+    "institution": "Sai Vidya Institute of Technology (VTU)",
+    "years": "2024-2028",
+    "cgpa": "7.54",
+    "school": "Kendriya Vidyalaya AFS Yelahanka",
+    "class_xii": "2023 | 70%",
+    "class_x": "2021 | 82%"
+  },
+  "experience": {
+    "title": "Web Development Intern",
+    "organization": "Thiranex",
+    "dates": "06 August 2026 - 05 September 2026",
+    "detail": "Completed a one-month web development internship.",
+    "certificate": "THX-AUG0626-654"
+  },
+  "certifications": [
+    "Oracle Cloud Infrastructure 2025 Foundations Associate",
+    "IBM AI Fundamentals"
+  ],
+  "phone": "+91 7989204532"
 }

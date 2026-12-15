@@ -57,3 +57,14 @@ Verified the existing ALISHA PANDIT hero and metadata, IEEE ITS Student Branch V
 - Static preview export passed after removing its obsolete certificates lookup.
 
 Touch and reduced-motion visitors retain native pointer behavior. Embedded PDF documents use their native viewer pointer. SMTP delivery and owner authentication were not re-tested in this local pass; existing backend tests cover their handlers.
+
+## Cloud internship résumé and portfolio revision
+
+- Backend: 10 tests and 13 subtests pass, covering missing SMTP configuration, validation, delivery failure, owner authentication, project pages, hidden empty blog and recruiter content.
+- Frontend: Vitest passes; TypeScript and Vite build pass. Existing optional Three.js chunk size advisory remains. No separate lint command is configured.
+- Chromium: desktop/mobile interaction suite passes, including actual new-tab résumé and valid PDF download, custom cursor, themes, navigation, learning controls and disabled unconfigured contact form.
+- Public route/asset audit: 320, 390, 650, 768 and 1440px; no horizontal overflow, failed HTTP responses or uncaught browser exceptions. Homepage internal links and navigation anchors resolve.
+- Résumé: single page, embedded fonts, selectable text and clickable contact/project links; rendered and visually reviewed. Education retained at CGPA 7.54, Class XII 70%, Class X 82%.
+- Actual external SMTP delivery is not configured or claimed. The backend's local/mocked delivery and failure behavior are tested. LinkedIn/email addresses come from the owner; authenticated LinkedIn profile availability is not independently tested.
+
+The Cloud workspace became read-only during final verification. The same modified checkout was copied to temporary memory storage to complete testing and publish through the authorized GitHub integration. No unrelated repository was created.
