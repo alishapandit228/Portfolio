@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/preview.yml'
       - 'scripts/export_preview.py'
+      - 'scripts/verify_preview.py'
+      - 'tests/test_preview.py'
       - 'frontend/**'
       - 'content/**'
 permissions:
@@ -14,7 +16,7 @@ concurrency: portfolio-preview
 jobs:
   preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,6 +24,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -r backend/requirements.txt beautifulsoup4 playwright
+      - name: Test immutable preview verification
+        run: python -m unittest discover -s tests -p 'test_preview.py' -v
       - run: npm ci && npx vite build --base=./
         working-directory: frontend
       - run: python -m scripts.export_preview
@@ -44,6 +48,7 @@ jobs:
               b.close()
           PY
       - name: Publish reviewed public files to the preview branch
+        id: publish
         run: |
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
@@ -61,8 +66,24 @@ jobs:
             git -C /tmp/preview-tree commit -m "Build interactive preview for $GITHUB_SHA"
           fi
           git -C /tmp/preview-tree push origin HEAD:refs/heads/portfolio-preview
+          preview_sha="$(git -C /tmp/preview-tree rev-parse HEAD)"
+          remote_sha="$(git ls-remote origin refs/heads/portfolio-preview | cut -f1)"
+          test "$remote_sha" = "$preview_sha"
+          url="https://raw.githack.com/$GITHUB_REPOSITORY/$preview_sha/index.html"
+          printf 'commit=%s\nurl=%s\n' "$preview_sha" "$url" >> "$GITHUB_OUTPUT"
       - name: Verify the browser-facing preview URL
+        env:
+          PREVIEW_URL: ${{ steps.publish.outputs.url }}
         run: |
-          url="https://raw.githack.com/$GITHUB_REPOSITORY/portfolio-preview/index.html"
-          curl --fail --silent --show-error --location --retry 3 --retry-all-errors --max-time 30 "$url" -o /tmp/published-preview.html
-          grep -q 'I build software that solves' /tmp/published-preview.html
+          python -m scripts.verify_preview \
+            --url "$PREVIEW_URL" \
+            --source "$GITHUB_SHA" \
+            --directory preview-output \
+            --branch-url "https://raw.githack.com/$GITHUB_REPOSITORY/portfolio-preview/index.html"
+      - name: Save live preview verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-verification
+          path: preview-verification/
+          if-no-files-found: ignore

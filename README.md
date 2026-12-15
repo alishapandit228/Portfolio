@@ -65,3 +65,11 @@ CHROME_PATH=/path/to/chromium BASE_URL=http://localhost:8000 python tests/browse
 ```
 
 The browser suite requires Playwright and Chromium. The package has no separate lint command; the production build includes TypeScript checking. See [actual verification results](TEST_REPORT.md), [design/accessibility decisions](DESIGN_GUIDELINES.md), [content evidence](docs/CONTENT_EVIDENCE.md), [security](SECURITY.md) and [deployment](DEPLOYMENT.md).
+
+## Immutable interactive previews
+
+A successful **Build interactive portfolio preview** run publishes the reviewed static files to `portfolio-preview`, then records the full published commit SHA. Its summary contains the exact browser-tested preview URL. Use that revision URL when reviewing or sharing a build; the mutable branch URL can continue serving an older CDN-cached response.
+
+Every export has a `preview-manifest.json` binding the source revision to SHA-256 hashes and byte lengths for all public files. Verification checks that manifest and every served file, then tests the new hero, portrait, theme, project interactions/pages, résumé and mobile navigation in Chromium. HTTP success alone is insufficient. Bounded retries handle propagation; cache headers and a branch-alias comparison are logged for diagnosis. A failed content or browser check still fails the workflow.
+
+Preview verification screenshots and the successful URL/source result are saved as the `preview-verification` workflow artifact. This does not change the production deployment mechanism.

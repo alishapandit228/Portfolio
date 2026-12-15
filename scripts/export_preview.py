@@ -1,5 +1,8 @@
 """Export the public portfolio for review without running its backend."""
 from pathlib import Path
+import json
+import os
+from scripts.verify_preview import build_manifest, MANIFEST
 from urllib.parse import urlsplit
 from datetime import date
 import re
@@ -62,3 +65,6 @@ with TestClient(app) as client:
         robots = page.new_tag("meta", attrs={"name":"robots", "content":"noindex,nofollow"})
         page.head.append(robots)
         (out / filename).write_text(str(page))
+
+# Bind every exported byte to the source revision before publishing.
+(out / MANIFEST).write_text(json.dumps(build_manifest(out, os.getenv("GITHUB_SHA", "local")), indent=2) + "\n")
