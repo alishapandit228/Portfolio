@@ -1,0 +1,169 @@
+{
+  "source_revision": "0d2fb3c63a9addbd481ab279fb36bb9e7a7704b1",
+  "files": {
+    "art/1000199425.png": {
+      "sha256": "2ebb8314a6931ae47a371723c166d125cb57af8314c31c0bf54ccd52ee100c1f",
+      "bytes": 2084228
+    },
+    "art/alisha-pandit.webp": {
+      "sha256": "2b08bd0ad7182827128d2bb0d6813ff6059d06347f70bfc0769d9aa45d6f08d5",
+      "bytes": 59462
+    },
+    "art/booth.svg": {
+      "sha256": "0e8bb751b1e6fdaec8bc7e028149d3c2e0d517d4b9ed9786dbdc5eee067ab813",
+      "bytes": 8254
+    },
+    "art/deployhub.svg": {
+      "sha256": "68f0396b21d01b26442aeed8a54c78c37602c1fdc9b60f0c90b26e60fbeb53a1",
+      "bytes": 15098
+    },
+    "art/favicon.svg": {
+      "sha256": "d2e87f4882d5923d8ea15a6492a8d9c0ce29c662267fa9f1c5bfca0ca25c0a9a",
+      "bytes": 289
+    },
+    "art/hero.svg": {
+      "sha256": "1cdc83915497f7d24d7b45620eb04075a5aefbd03925442d7249893e17264401",
+      "bytes": 30744
+    },
+    "art/labquest.svg": {
+      "sha256": "1cdc83915497f7d24d7b45620eb04075a5aefbd03925442d7249893e17264401",
+      "bytes": 30744
+    },
+    "art/resume.svg": {
+      "sha256": "3a2811f9be389d3eba1629461683fe2eb176fd6dfbf82f43a37628d644c6d79e",
+      "bytes": 26274
+    },
+    "art/saaf-bharath.svg": {
+      "sha256": "5a9ddf07dbe6b7f8ac99c7ec2f1208a062ac23e5a553e6c45dc9252b3369d844",
+      "bytes": 13404
+    },
+    "art/seal-night.svg": {
+      "sha256": "ef6674999535027db4cf4001e1fdf3e708730c6dc84201055f4206cbb448b907",
+      "bytes": 453
+    },
+    "art/seal.svg": {
+      "sha256": "96789f919e38ee2767fcaae50511cf1e81ea1e03ca9d9f43350f9e823312b862",
+      "bytes": 453
+    },
+    "art/ui.svg": {
+      "sha256": "5ff5459a4e0f2ece6ec028d47155e01817fd1c15b9d64d714a967ad9e4b65813",
+      "bytes": 2674
+    },
+    "art/workspace.svg": {
+      "sha256": "3a2811f9be389d3eba1629461683fe2eb176fd6dfbf82f43a37628d644c6d79e",
+      "bytes": 26274
+    },
+    "blog.html": {
+      "sha256": "edac65cb6700db2bdfcd6c2360b6df782d231ac01168006b5c797d361f1b5809",
+      "bytes": 5669
+    },
+    "enhanced/assets/RoundedBox-0oRUabTI.js": {
+      "sha256": "ed89bd9f2d2836c7d28864fac9607f228d5abf66568c4fe81dd36a3e0630a796",
+      "bytes": 984475
+    },
+    "enhanced/assets/atlas-A44Q6lkH.js": {
+      "sha256": "6b6719b0fc169f6ec40a0d5d515787a61f254150c267d5f6d7fa948faaf86908",
+      "bytes": 2598
+    },
+    "enhanced/assets/cormorant-garamond-latin-500-italic-BSrQRlJ1.woff2": {
+      "sha256": "66b937da1d31b12fa88c8ca30027b668961bc40421451700fc182f745a3f7a6e",
+      "bytes": 21956
+    },
+    "enhanced/assets/cormorant-garamond-latin-500-italic-BaUAIr90.woff": {
+      "sha256": "f68a5a3b6e953590563cdbc6b7c2407c502f03e2cd9f1713485d32a950348b93",
+      "bytes": 28200
+    },
+    "enhanced/assets/cormorant-garamond-latin-500-normal-1LI_Nn-7.woff2": {
+      "sha256": "991c8aba7707066e8d0f351d53a4eedee3b5f00d1db335d9a2ee39903b4b0c8c",
+      "bytes": 20940
+    },
+    "enhanced/assets/cormorant-garamond-latin-500-normal-BMWSqZjT.woff": {
+      "sha256": "50eee1af693473ebd4ba798babe365bc596621cfcb18ccc2e138cf59f243c132",
+      "bytes": 26788
+    },
+    "enhanced/assets/cormorant-garamond-latin-600-normal-BgV6qtQt.woff2": {
+      "sha256": "066ec1ac2852906b7e7253ee3c129e0efd2343d8671712db064502f03228ccb0",
+      "bytes": 21012
+    },
+    "enhanced/assets/cormorant-garamond-latin-600-normal-CHSIiAkC.woff": {
+      "sha256": "b1450b51abad9ea98336404e5f6eb8374b9c3eea1d577092eb2c72909222742c",
+      "bytes": 26736
+    },
+    "enhanced/assets/inter-latin-400-normal-BOOGhInR.woff2": {
+      "sha256": "dd05e326cf8eac3b55acecf29c842ed73e6e6dd06491cf47f7e8800680ab3e33",
+      "bytes": 23692
+    },
+    "enhanced/assets/inter-latin-400-normal-gitzw0hO.woff": {
+      "sha256": "31656ddbb58d39790f910df827596106a5d91ce80dd4309a6aad91e08a90f9e4",
+      "bytes": 31196
+    },
+    "enhanced/assets/inter-latin-600-normal-B5cFAncS.woff": {
+      "sha256": "a96e5ee7ab248008e5e6cc92dd561eceb892d19a10a537aa1b2e64f979351add",
+      "bytes": 31780
+    },
+    "enhanced/assets/inter-latin-600-normal-D273HNI0.woff2": {
+      "sha256": "62553d159189834af73c9a6264704be5b2bee9a08da66a14768d8e5c6ffd2cdb",
+      "bytes": 24304
+    },
+    "enhanced/assets/workspace-B2xWoXD5.js": {
+      "sha256": "6691b88ae453d3e7ee4ab4a3e1c60194fb659862b7441dd10cae6b43854b0dc7",
+      "bytes": 2654
+    },
+    "enhanced/fonts.css": {
+      "sha256": "274c13e9f1c3393b81fac0e52cfafe3aa81fbfe1bc9a79edfde58f3f99e2dfde",
+      "bytes": 1213
+    },
+    "enhanced/scene.js": {
+      "sha256": "c62d697896e5d4731f6db74782b63494ed14be28c12219ca9ee55ea46a32d14c",
+      "bytes": 3119
+    },
+    "index.html": {
+      "sha256": "7734df15ae0a9fe824de961113d350c7029fb3880cb9bde38388918391ad12b8",
+      "bytes": 48080
+    },
+    "media/resume.pdf": {
+      "sha256": "c8427e222b5d64f4975e1e7eb0e5b1b9715dd897960d286894ea4ecc5140121a",
+      "bytes": 45468
+    },
+    "projects-ai-resume-analyser.html": {
+      "sha256": "7c12b8c21cf7cd87cb877276b91678c863b1a05b55917acf41b1f3a449ccf3ca",
+      "bytes": 7179
+    },
+    "projects-arogya-caller.html": {
+      "sha256": "27944ba79c9914779f22ed57b5010187ad6d38721051189924dcb4df1b3825c9",
+      "bytes": 7146
+    },
+    "projects-deployhub.html": {
+      "sha256": "95aef8bce4a967127dbdcf7d795c8a5b460ca552ea15832aa782439ae9c901c7",
+      "bytes": 7536
+    },
+    "projects-labquest.html": {
+      "sha256": "c618db988edb352c2afc04abd5bb9e53021caf4e22e5f9916f52e39ec1eccae2",
+      "bytes": 7259
+    },
+    "redesign.js": {
+      "sha256": "79dd691056be50543ccf6e2e7b16ab6b9d4a0ae18d380a913533e0869fbed248",
+      "bytes": 5895
+    },
+    "resume.html": {
+      "sha256": "dc23f303c6e944ad9968658c829eac818dffab9c05188cc4468fb26b18a2a903",
+      "bytes": 5831
+    },
+    "site.css": {
+      "sha256": "e290e0bfd3ea1bec341f9d21510e85a67f3edef18abca58f730ef4f9dad939dc",
+      "bytes": 43152
+    },
+    "site.js": {
+      "sha256": "9ac75522f1454c59de784d76dce93487f26dabe73ace72f117c7d9a9ece65623",
+      "bytes": 6978
+    },
+    "status.html": {
+      "sha256": "ab4451902ea6432461b5618df1cc0caf335add21ee3745eb205133a079a2db93",
+      "bytes": 5698
+    },
+    "theme.js": {
+      "sha256": "13f400d690d444a0f528351fb9bbe0f91c0755896939bd4c0127771ef535eeb8",
+      "bytes": 649
+    }
+  }
+}
