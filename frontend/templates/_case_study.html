@@ -1,0 +1,37 @@
+<div class="case-content">
+<section>
+<h3>Problem &amp; approach</h3>
+<p>{{ project.problem }}</p>
+<p>{{ project.solution }}</p>
+</section>
+<section>
+<h3>My contribution</h3>
+<p>{{ project.contribution }}</p>
+</section>
+<section>
+<h3>Implementation</h3>
+<p>{{ project.implementation }}</p>
+<ul>{% for f in project.features %}<li>{{ f }}</li>{% endfor %}</ul>
+</section>
+<section>
+<h3>Architecture</h3>
+<ol class="flow">{% for step in project.flow %}<li>{{ step }}</li>{% endfor %}</ol>
+</section>
+<section>
+<h3>Technical decisions</h3>
+<ul>{% for decision in project.decisions %}<li>{{ decision }}</li>{% endfor %}</ul>
+</section>
+<section>
+<h3>Engineering challenge</h3>
+<p>{{ project.challenge }}</p>
+<h3>Validation &amp; limitations</h3>
+<p>{{ project.validation }}</p>
+</section>
+<section>
+<h3>Next steps</h3>
+<p>{{ project.future }}</p>
+<h3>Deployment</h3>
+<p>{{ project.deployment or 'No public deployment has been verified.' }}</p>
+</section>
+<div class="case-links">{% for key,label in [('source','GitHub source'),('demo','Live demo'),('docs','Documentation')] %}{% if project[key] %}<a class="btn" href="{{ project[key] }}">{{ label }} {{ arrow() }}</a>{% endif %}{% endfor %}</div>
+</div>

@@ -37,9 +37,9 @@ jobs:
               page.goto("http://localhost:8765/preview-output/index.html")
               page.select_option("#theme","night")
               expect(page.locator("html")).to_have_attribute("data-theme","night")
-              page.locator("a.project").first.click()
-              expect(page.get_by_role("heading",name="LabQuest",exact=True)).to_be_visible()
-              page.locator(".dock a").first.click()
+              page.locator(".project-link").first.click()
+              expect(page.get_by_role("heading",name="DeployHub",exact=True)).to_be_visible()
+              page.get_by_role("link",name="Alisha Pandit home").click()
               expect(page.locator("#home")).to_be_visible()
               b.close()
           PY
@@ -65,4 +65,4 @@ jobs:
         run: |
           url="https://raw.githack.com/$GITHUB_REPOSITORY/portfolio-preview/index.html"
           curl --fail --silent --show-error --location --retry 3 --retry-all-errors --max-time 30 "$url" -o /tmp/published-preview.html
-          grep -q 'ALISHA’S PERSONAL PORTFOLIO' /tmp/published-preview.html
+          grep -q 'I build software that solves' /tmp/published-preview.html

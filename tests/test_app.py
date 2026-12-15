@@ -77,11 +77,11 @@ class PortfolioTests(unittest.TestCase):
                 with self.assertRaises(svc.HTTPException):await fail.read("x")
             fail.load.assert_awaited_once()
         asyncio.run(check())
-    def test_resume_opens_in_new_tab_and_certificates_are_removed(self):
+    def test_resume_opens_in_new_tab_and_legacy_certificate_routes_stay_removed(self):
         home=self.client.get("/").text
         self.assertIn('href="/resume" target="_blank" rel="noopener noreferrer"',home)
         self.assertIn("ALISHA",home)
-        self.assertIn("PANDIT.",home)
+        self.assertIn("Pandit.",home)
         self.assertIn("IEEE ITS Student Branch",home)
         self.assertIn("Vice Chair",home)
         self.assertIn("Google Student Ambassador",home)
@@ -104,14 +104,15 @@ class PortfolioTests(unittest.TestCase):
         self.assertNotIn('data-section="blog"',home)
         self.assertIn('mailto:alishapandit228@gmail.com',home)
         self.assertIn('linkedin.com/in/alisha-pandit-379a7235a/',home)
-        self.assertIn('<fieldset disabled>',home)
+        self.assertNotIn('id="contact-form"',home)
+        self.assertIn('Write an email',home)
         self.assertIn('CGPA 7.54',home)
         self.assertEqual([p['slug'] for p in main.P['projects']],['deployhub','labquest','ai-resume-analyser','arogya-caller'])
         private=self.client.get('/projects/arogya-caller').text
         self.assertNotIn('github.com/alishapandit228/arogya',private)
         self.assertIn('source code and internal implementation details are not shared',private)
         with patch.dict(os.environ,{'SMTP_HOST':'mail','MAIL_FROM':'sender@example.org','MAIL_TO':'owner@example.org'}):
-            self.assertNotIn('<fieldset disabled>',self.client.get('/').text)
+            self.assertIn('id="contact-form"',self.client.get('/').text)
 
     def test_assets_and_metadata(self):
         html=self.client.get("/projects/labquest").text

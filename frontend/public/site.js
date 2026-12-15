@@ -89,18 +89,26 @@ async function github() {
       const stat=element("span","");stat.append(element("strong",value),element("small",label));totals.append(stat);
     }
     root.append(totals);
-    for (const [label,value] of [["Featured repositories",data.featured],["Repository languages",data.languages],["Recent public activity",data.activity]]) {
+    for (const [label,value] of [["Repository languages",data.languages],["Recent public activity",data.activity]]) {
       if (value?.length) root.append(element("h3",label),element("p",value.join(" · ")));
     }
     if (data.calendar) {
       root.append(element("h3",data.calendar.totalContributions+" contributions"));
-      const grid=element("div","");grid.className="calendar";grid.setAttribute("aria-label","Contribution calendar");
+      const grid=element("div","");grid.className="calendar";grid.setAttribute("role","img");grid.setAttribute("aria-label",data.calendar.totalContributions+" contributions in the GitHub contribution calendar");
       for (const w of data.calendar.weeks) {const week=element("div","");week.className="week";
         for(const d of w.contributionDays){const day=element("i","");day.className="day";day.dataset.on=String(d.contributionCount>0);day.title=d.date+" · "+d.contributionCount;week.append(day);}grid.append(week);}
       root.append(grid);
+    } else {
+      root.append(element("p","Contribution calendar unavailable. Live contribution data requires GitHub configuration."));
+      const profile=element("a","View contributions on GitHub");
+      profile.href=root.dataset.profile;profile.className="text-link";root.append(profile);
     }
     if(data.note) root.append(element("p",data.note));
-  } catch { root.textContent = "GitHub activity is temporarily unavailable."; }
+  } catch {
+    root.replaceChildren(element("p","GitHub activity is temporarily unavailable. No statistics are estimated."));
+    const profile=element("a","View public activity on GitHub");
+    profile.href=root.dataset.profile;profile.className="text-link";root.append(profile);
+  }
 }
 if ($("#github-stats")) { const obs=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){obs.disconnect();github();}},{rootMargin:"300px"});obs.observe($("#github-stats")); }
 const search = $("#blog-filter");

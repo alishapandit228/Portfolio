@@ -17,6 +17,7 @@ function Network(){
   const cloud=useRef<Group>(null);
   const packet=useRef<Mesh>(null);
   useFrame(({clock})=>{
+    if (document.documentElement.dataset.motion === "paused") return;
     const time=clock.elapsedTime;
     if(cloud.current)cloud.current.position.y=Math.sin(time*.8)*.045;
     if(packet.current)packet.current.position.x=-1.15+((time*.42)%1)*2.3;

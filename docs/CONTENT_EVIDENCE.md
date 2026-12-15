@@ -29,3 +29,11 @@ The latest SDE request supersedes the earlier cloud-first headline. The cloud ar
 C++ practice is supported by the public [DSA repository](https://github.com/alishapandit228/dsa), including map-based Two Sum and binary search in a rotated array. No solved-problem count or performance claim is added. Python/FastAPI, React, SQL/PostgreSQL and local Docker usage are supported by project implementation. Java remains basic familiarity. OOP/DBMS are labelled familiarity; OS and Computer Networks are learning areas. Kubernetes, Terraform and AWS are not added.
 
 The accessible DeployHub, LabQuest and Resolve main revisions still match those linked above. Arogya’s source stays unlinked at the owner's request, regardless of connector visibility. This task changes presentation in the portfolio repository only; it does not modify or claim to revalidate those projects' runtimes.
+
+## Full visual redesign
+
+Reviewed the reference portfolio’s current Next.js source, active markup, header, global styles and browser interactions for inspiration. This portfolio retains its own FastAPI/Jinja architecture, content, local SVG icons and newly written design system. No reference source/assets were transplanted.
+
+The existing portrait was encoded as a 900px WebP (59,462 bytes versus roughly 2 MB) for the hero; its original photograph is retained. The JSON changes only the portrait URL. The one-page résumé PDF and all existing project facts, roles, dates and grades remain unchanged. Native dialogs and standalone pages share one Jinja case-study partial.
+
+The latest request explicitly restores a concise earned-certification section, superseding the older request to remove the certificate gallery. No certificate scans, unverified links or IDs are invented. The portfolio continues to use Resolve; no RESQ Grid facts were found in its existing content.

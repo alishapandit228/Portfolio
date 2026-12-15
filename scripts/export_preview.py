@@ -16,10 +16,10 @@ public = Path("frontend/public")
 for folder in ("art", "enhanced", "media"):
     if (public / folder).exists():
         shutil.copytree(public / folder, out / folder)
-shutil.copyfile(public / "theme.js", out / "theme.js")
+for script in ("theme.js", "site.js", "redesign.js"):
+    shutil.copyfile(public / script, out / script)
 css = (public / "site.css").read_text().replace("url(/art/", "url(art/")
 (out / "site.css").write_text(css)
-(out / "site.js").write_text((public / "site.js").read_text())
 
 paths = ["/", "/blog", "/resume", "/status"]
 paths += ["/projects/" + p["slug"] for p in P["projects"]]
@@ -38,7 +38,7 @@ with TestClient(app) as client:
                 if not url.startswith("/"):
                     continue
                 target = urlsplit(url)
-                location = pages.get(target.path, target.path.removeprefix("/assets/").lstrip("/"))
+                location = P["resume"].removeprefix("/assets/") if target.path == "/resume/download" else pages.get(target.path, target.path.removeprefix("/assets/").lstrip("/"))
                 node[attr] = location + ("#" + target.fragment if target.fragment else "")
         form = page.select_one("#contact-form")
         if form:
@@ -49,7 +49,7 @@ with TestClient(app) as client:
         if stats:
             del stats["id"]
             link = page.new_tag("a", href=P["github"])
-            link.string = "View current activity on GitHub ↗"
+            link.string = "View current activity on GitHub"
             stats.clear()
             stats.append(link)
         if path == "/status":

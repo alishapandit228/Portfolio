@@ -1,0 +1,65 @@
+{% macro icon(name, size=20) -%}<svg class="icon" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+<use href="/art/ui.svg#{{ name }}"/>
+</svg>{%- endmacro %}
+{% macro arrow() -%}{{ icon('arrow',16) }}{%- endmacro %}
+{% macro project_visual(item) %}
+<div class="project-visual visual-{{ item.slug }}" aria-label="{{ item.name }} workflow illustration">
+<div class="window-bar">
+<span>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+</span>
+<small>{{ item.name|lower }} / architecture sketch</small>{{ icon('code',16) }}</div>
+{% if item.slug=='deployhub' %}
+<div class="pipeline-sketch">
+<div>{{ icon('code',26) }}<span>source</span>
+</div>
+<b>{{ icon('arrow',14) }}</b>
+<div>{{ icon('box',26) }}<span>build</span>
+</div>
+<b>{{ icon('arrow',14) }}</b>
+<div>{{ icon('check',26) }}<span>check</span>
+</div>
+<b>{{ icon('arrow',14) }}</b>
+<div>{{ icon('route',26) }}<span>route</span>
+</div>
+</div>
+<div class="sketch-caption">
+<span class="line-dot">
+</span> Health-gated route switching</div>
+{% elif item.slug=='labquest' %}
+<div class="editor-sketch">
+<div class="editor-side">
+<span>classroom</span>
+<span class="active">assignment.py</span>
+<span>test cases</span>
+<span>submissions</span>
+</div>
+<div class="editor-code">
+<span>01 <b>def</b> solve(problem):</span>
+<span>02 &nbsp; result = <em>your_code</em>()</span>
+<span>03 &nbsp; <b>return</b> result</span>
+<span class="editor-result">editor / submit / feedback</span>
+</div>
+</div>
+{% elif item.slug=='ai-resume-analyser' %}
+<div class="match-sketch">
+<div>{{ icon('file',32) }}<span>résumé</span>
+</div>
+<div class="match-core">TF-IDF<span>+ weighted rules</span>
+</div>
+<div>{{ icon('code',32) }}<span>job criteria</span>
+</div>
+</div>
+<div class="sketch-caption">Parse. Compare. Explain.</div>
+{% else %}
+<div class="voice-sketch" aria-hidden="true">{% for n in [12,22,38,54,32,68,86,58,42,72,50,28,44,62,34,20,12] %}<i style="--bar:{{ n }}%">
+</i>{% endfor %}</div>
+<div class="sketch-caption">voice / validate / confirm</div>
+{% endif %}
+</div>
+{% endmacro %}

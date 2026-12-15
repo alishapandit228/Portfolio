@@ -4,8 +4,8 @@ Only place material approved for publication in this public repository. All path
 
 | Item | Where to add it | Current behavior |
 |---|---|---|
-| Portrait | Place an optimized portrait in frontend/public/media and set portrait to /assets/media/portrait.webp | Labelled AP placeholder |
-| Résumé | Add an approved, text-selectable, single-column PDF to frontend/public/media/resume.pdf and set resume to /assets/media/resume.pdf | Résumé page explains availability |
+| Portrait | The original photograph is retained at frontend/public/art/1000199425.png; the 900px WebP is frontend/public/art/alisha-pandit.webp | Real professional portrait, 59 KB optimized asset |
+| Résumé | Update shared JSON and run scripts/build_resume.py; verify the generated frontend/public/media/resume.pdf | Existing one-page PDF view and download |
 | Project media | Add screenshots as objects with src and alt in the project’s screenshots array | Original illustrations shown |
 | Demo and documentation | Set project demo, docs, source and deployment fields after verifying public access | Only configured URLs appear |
 | Social contacts | Set linkedin and email to the approved professional profile and mailbox | Missing links omitted |

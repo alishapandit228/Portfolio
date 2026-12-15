@@ -4,58 +4,11 @@
 <div class="eyebrow">{{ kicker }}</div>
 <h1>{{ title }}</h1>
 {% if project %}
-<p class="tagline">{{ project.summary }}</p><img src="/art/{{ project.art }}.svg" alt="Illustrated {{ project.name }} island"><small>{{ project.status }}</small>
-<section>
-<h2>Problem and approach</h2>
-<p>{{ project.problem }}</p>
-<p>{{ project.solution }}</p>
-</section>
-<section>
-<h2>My contribution</h2>
-<p>{{ project.contribution }}</p>
-<h2>Implementation</h2>
-<p>{{ project.implementation }}</p>
-<ul>
-{% for f in project.features %}
-<li>{{ f }}</li>
-{% endfor %}
-</ul>
-<div class="tags">
-{% for t in project.stack %}
-<b>{{ t }}</b>
-{% endfor %}
-</div>
-</section>
-<section>
-<h2>Architecture</h2><small>DOCUMENTED WORKFLOW</small>
-<ol class="flow">
-{% for n in project.flow %}
-<li>{{ n }}</li>
-{% endfor %}
-</ol>
-<h2>Technical decisions</h2>
-<ul>{% for decision in project.decisions %}<li>{{ decision }}</li>{% endfor %}</ul>
-<h2>Validation and limitations</h2>
-<p>{{ project.validation }}</p>
-</section>
-{% for s in project.screenshots %}
-<img src="{{ s.src }}" alt="{{ s.alt }}">
-{% endfor %}
-<section>
-<h2>Engineering challenge</h2>
-<p>{{ project.challenge }}</p>
-<h2>Next steps</h2>
-<p>{{ project.future }}</p>
-<h2>Deployment</h2>
-<p>{{ project.deployment or 'No public deployment has been verified.' }}</p>
-<div class="choices">
-{% for key,label in [('source','Source code'),('demo','Live demo'),('docs','Documentation')] %}
-{% if project[key] %}
-<a href="{{ project[key] }}">{{ label }} <svg class="link-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-{% endif %}
-{% endfor %}
-</div>
-</section>
+<p class="tagline">{{ project.summary }}</p><span class="status-pill">{{ project.status }}</span>
+<div class="tags">{% for tech in project.stack %}<span>{{ tech }}</span>{% endfor %}</div>
+<h2>Project details</h2>
+{% include '_case_study.html' %}
+{% for shot in project.screenshots %}<img src="{{ shot.src }}" alt="{{ shot.alt }}" loading="lazy">{% endfor %}
 {% elif mode=='blog' %}
 <form id="blog-filter">
 <label>Search articles<input name="q" type="search" placeholder="Title, tag or keyword">

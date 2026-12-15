@@ -16,12 +16,9 @@ if not P.get("portrait") and (ROOT / "frontend/public/art" / portrait_filename).
     P["portrait"] = f"/art/{portrait_filename}"
 
 NAV=[
-("home","Home","M3 10l9-7 9 7v10h-6v-6H9v6H3z"),
-("about","About","M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a8 8 0 0 1 16 0v2"),
-("skills","Skills","M12 3l10 5-10 5L2 8zM3 13l9 5 9-5M4 18l8 4 8-4"),
-("projects","Projects","M3 6h7l2 3h9v11H3z"),("achievements","Wins","M8 4h8v7a4 4 0 0 1-8 0zM8 6H4v3q0 4 5 4m7-7h4v3q0 4-5 4m-3 2v5m-5 1h10"),
-("blog","Blog","M3 4q5-1 9 2 4-3 9-2v15q-5-1-9 2-4-3-9-2zM12 6v15"),
-("contact","Contact","M2 5h20v14H2zM2 5l10 8L22 5")]
+("about","About",""),("projects","Projects",""),("experience","Experience",""),
+("skills","Skills",""),("certifications","Credentials",""),("github","Activity",""),
+("blog","Journal",""),("contact","Contact","")]
 def code(source,lang,*_):
     try:return highlight(source,get_lexer_by_name(lang),HtmlFormatter(nowrap=True))
     except ClassNotFound:return escape(source)

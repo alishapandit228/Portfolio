@@ -82,3 +82,19 @@ Verified against main commit 213eafae7a78fe14d100c62f791fab758081f3fd before edi
 - Reviewed the Git diff against the verified previous checkout. Preserved name branding, soft aesthetic, cloud cursor, new-tab résumé, privacy behavior, verified education/roles/achievements and hidden empty blog. Project résumé bullets now live in shared JSON rather than a duplicate builder dictionary.
 
 The selected workspace remains read-only. Tests and builds used the same existing repository in temporary memory storage with unchanged dependency versions and writable Vite caches. Publication uses the authorized GitHub integration; no new remote repository is created.
+
+## Full Girl in the Cloud redesign
+
+Baseline: main commit 2cf5e67c8846ac6452faf40271642155f66e5e5b, including its glassmorphism polish. Reviewed both repositories’ active structure/markup/styles/scripts. The actual backend is FastAPI/Jinja, not Flask; it is preserved. No Next.js migration, reference-code transplant or new runtime dependency.
+
+- Backend: 10 tests and 13 subtests pass, including public/admin routes, authentication, privacy, contact delivery/failure handlers, content and GitHub contract/caching.
+- Frontend: Vitest passes. Production TypeScript/Vite build and relative-base preview build pass. `node --check` passes for all browser scripts. Existing optional Three.js chunk-size advisory remains; there is no separate lint script.
+- Browser suite passes: four native dialogs, focus trapping/restoration, Escape, single cursor inside dialogs and across viewport sizes, animated-role pause, theme persistence, mobile menu, original interactive workspace, no-JavaScript case-study fallback, résumé popup/view/download, contact fallback and GitHub calendar/error rendering. Test fixtures are not persisted as portfolio statistics.
+- Responsive route/asset audit passes at 320, 390, 650, 768, 1024 and 1440px across home, résumé, blog, status, admin and all four case studies. No horizontal overflow, duplicate IDs, broken internal anchors, missing static resources or uncaught browser exceptions.
+- Main text palette contrast ranges from 7.50:1 to 16.38:1 in dark mode and 5.45:1 to 14.10:1 in light mode. This is a targeted palette check, not a claim of full assistive-technology certification.
+- Portrait: the same existing photograph encoded as a 900px WebP, 59,462 bytes (original approximately 2 MB retained). Final hero, all lower sections, narrow mobile layout, light theme and social card visually reviewed.
+- Résumé PDF unchanged. Rebuilt separately from the same shared JSON: one page, identical extracted content; view/download return the same PDF bytes.
+- Static export tested under /preview-output/: navigation, native dialog, theme, project page, résumé iframe/download and assets pass. Updated the existing preview workflow selectors/verification text and exporter to include redesign.js and map résumé downloads correctly.
+- The local live GitHub endpoint returned 503 because upstream access was unavailable. The truthful fallback/profile link works. Calendar rendering is verified using isolated test data; a server-side GITHUB_TOKEN is needed for live calendar data. SMTP delivery is not configured; the UI uses a working email action rather than a disabled form.
+
+The selected workspace remains read-only. Work and verification used the same repository in temporary memory storage. Publication uses the authorized integration; no new repository is created. No live deployment is claimed by these results.

@@ -1,25 +1,27 @@
-"""Render a real 1200 × 630 social sharing card during setup."""
-from pathlib import Path
+"""Generate the portfolio's self-hosted 1200 x 630 social sharing image."""
 import json
+from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 ROOT=Path(__file__).resolve().parents[1]
 def generate():
-    profile=json.loads((ROOT/"content/portfolio.json").read_text())
-    im=Image.new("RGB",(1200,630));d=ImageDraw.Draw(im)
+    profile=json.loads((ROOT/'content/portfolio.json').read_text())
+    image=Image.new('RGB',(1200,630));draw=ImageDraw.Draw(image)
     for x in range(1200):
-        t=x/1199
-        d.line((x,0,x,630),fill=tuple(round(a+(b-a)*t) for a,b in zip((255,249,245),(226,213,239))))
+        ratio=x/1199
+        draw.line((x,0,x,630),fill=tuple(round(a+(b-a)*ratio) for a,b in zip((17,18,24),(35,29,49))))
     def font(name,size):
         try:return ImageFont.truetype(name,size)
         except OSError:return ImageFont.load_default(size=size)
-    ink="#59465f"
-    d.text((90,72),"A L I S H A   P A N D I T",font=font("DejaVuSans.ttf",22),fill=ink)
-    d.text((90,112),profile["title"].upper()+" · SDE INTERNSHIPS",font=font("DejaVuSans.ttf",18),fill=ink)
-    d.text((78,156),"ALISHA",font=font("DejaVuSerif.ttf",112),fill=ink)
-    d.text((78,269),"PANDIT.",font=font("DejaVuSerif-Italic.ttf",112),fill=ink)
-    d.text((88,507),"Soft aesthetics. Strong architecture.",font=font("DejaVuSans.ttf",30),fill=ink)
-    d.ellipse((800,145,1110,455),outline="#b699ad",width=3)
-    d.ellipse((813,158,1097,442),outline="#b699ad",width=1)
-    d.text((953,292),"AP",anchor="mm",font=font("DejaVuSerif-Italic.ttf",98),fill=ink)
-    im.save(ROOT/"frontend/public/art/social.png",optimize=True)
-if __name__=="__main__":generate()
+    ink='#f0eff8';accent='#c0adff';muted='#aaaabb';cyan='#90d8dc'
+    draw.text((80,65),'GIRL IN THE CLOUD',font=font('DejaVuSans.ttf',19),fill=accent)
+    draw.text((75,155),'Alisha',font=font('DejaVuSans.ttf',100),fill=ink)
+    draw.text((75,270),'Pandit.',font=font('DejaVuSerif-Italic.ttf',112),fill=accent)
+    draw.text((82,452),'Software. Systems. A little wonder.',font=font('DejaVuSans.ttf',24),fill=ink)
+    draw.text((82,505),profile['tagline'],font=font('DejaVuSerif-Italic.ttf',24),fill=muted)
+    draw.ellipse((785,130,1115,460),outline='#544668',width=2)
+    draw.ellipse((815,160,1085,430),outline='#37545a',width=1)
+    draw.text((951,295),'AP',anchor='mm',font=font('DejaVuSerif-Italic.ttf',90),fill=accent)
+    draw.ellipse((808,177,820,189),fill=cyan)
+    draw.line((80,570,1120,570),fill='#393442',width=1)
+    image.save(ROOT/'frontend/public/art/social.png',optimize=True)
+if __name__=='__main__':generate()

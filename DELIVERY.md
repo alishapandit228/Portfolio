@@ -1,44 +1,24 @@
-# Delivery and acceptance
+# Girl in the Cloud · Delivery
 
-Alisha Pandit’s full-stack personal portfolio highlights her cloud engineering work. Visitors can explore project islands, read case studies, inspect a learning architecture and contact the owner. The admin area reports real traffic and accepted contact submissions. Deployment to a public web host remains an owner configuration step.
+Alisha Pandit’s existing FastAPI/Jinja portfolio now uses a dark charcoal, lavender and cyan visual identity. The redesign is inspired by the reference portfolio’s editorial hierarchy and project exploration, with original templates, illustrations and interaction code.
 
-## Approved design decisions
+## Implemented
 
-| # | Decision | Implementation and acceptance boundary |
-|---|---|---|
-| 1 | Hybrid portfolio | Scrolling home, project pages, article pages, résumé and owner routes |
-| 2 | Soft Girl Meets Tech hero | Editorial introduction, project/résumé links, cloud artwork, floating technical marks, labelled portrait slot and conditional LinkedIn |
-| 3 | Floating navigation dock | Seven named destinations, active section, magnification, focus and mobile layout |
-| 4 | Cloud Wonderland | Day/night sky, soft lighting, particles, parallax and illustrated fallback. Desktop 3D viewer has connected servers, animated packet and orbit controls |
-| 5 | Project islands | Four distinct original isometric illustrations open project case studies with scope, challenges, architecture, status and optional external assets |
-| 6 | Skills architecture | Five connected layers with keyboard/touch technology controls and experience/learning descriptions |
-| 7 | Journey and diary | Education and leadership context, career timeline, roles and achievements, paper gallery and optional captioned photographs |
-| 8 | Workspace and editorial about | Six desk objects with equivalent named buttons, WebGL scene and lightweight fallback |
-| 9 | Telephone booth | Illustrated booth alongside form, GitHub, résumé and configurable social/email links |
-| 10 | Day and night themes | Local-time switching, manual mode, persistence and coordinated illustration lighting |
-| 11 | Boot and reveal | Short, skippable, nonblocking entrance with logo and three messages; session-level replay control and reduced-motion handling |
-| 12 | Cloud cursor | Single cloud replacing native fine hover pointers; touch and reduced-motion exclusions |
-| 13 | Typography | Cormorant Garamond and Inter bundled by Vite with system fallbacks |
-| 14 | AP emblem | Transparent ribbon seal, separate night variant and favicon |
-| 15 | Professional résumé | New-tab résumé view, embedded PDF and download integration |
-| 16 | Additional features | Detailed below |
+- Fixed glass navigation and responsive mobile menu with Escape/outside dismissal.
+- Name-led portrait hero, requested statement, five animated interest labels, résumé/projects/contact actions and social links.
+- About and education, the original optional interactive workspace, and four real project cards with native quick-view dialogs and standalone case studies.
+- Existing internship, IEEE/Google roles, HackBite achievement, honest skill levels and two confirmed credentials.
+- Cached GitHub data, a token-enabled contribution calendar and curated source links, with honest unavailable states.
+- Email contact panel when delivery is unconfigured; existing secure form when configured.
+- Theme persistence, back-to-top navigation, reduced-motion support and a pause control.
+- Optimized real portrait, local SVG icons, sharing metadata, and updated desktop/mobile/light screenshots.
 
-## Functional requirements
+## Preserved
 
-| # | Feature | Evidence and remaining dependency |
-|---|---|---|
-| 1 | GitHub | Public REST profile, repositories, stars, languages and activity. GraphQL calendar, 10-minute caching, timeout, partial errors and stale fallback. Production token required for calendar |
-| 2 | Demos and source | AI Resume Analyser public source verified. Private projects and unverified live URLs omit external buttons |
-| 4 | Currently learning | Configurable status, goal, resources and completed milestones |
-| 5 | Blog | Markdown listing, search, category, tags, reading time, headings, syntax highlighting, sharing, related articles and metadata. Draft stays unpublished |
-| 6 | Analytics | Expiring owner session, logout, date filters, traffic charts, visitor-day estimates, project pages, devices, domain referrers, downloads and contact receipts |
-| 7 | Contact email | Validation, honeypot, rate limits, delivery feedback, SMTP TLS and a local Mailpit profile. Live sender and recipient configuration pending |
-| 8 | Health and performance | Database-backed health endpoint, optional release metadata, public CI link, private response timing and process age |
-| 9 | SEO | Server-rendered page metadata, canonical URLs, share card, structured data, sitemap, robots, custom 404 and private noindex pages |
-| 10 | Accessibility | Native semantic routes, visible focus, named keyboard controls, reduced motion, WebGL fallback, narrow-screen layout and automated homepage audit. Manual assistive-technology certification remains outside the measured results |
+Backend public/admin/API routes, authentication, analytics/privacy controls, contact delivery handler, one-page résumé PDF and generator, content facts and deployment entry points. React/Three.js remain lazy and optional; no Next.js migration or dependency addition was made. Resolve remains the verified résumé-analysis project. Arogya source remains unlinked.
 
-## Release materials
+## Verification and boundaries
 
-[Architecture](ARCHITECTURE.md) · [Design](DESIGN_GUIDELINES.md) · [Deployment, commands and recovery](DEPLOYMENT.md) · [Security](SECURITY.md) · [Test results](TEST_REPORT.md) · [Personal assets and credentials](ASSET_REQUIREMENTS.md)
+See [TEST_REPORT.md](TEST_REPORT.md). Local backend/frontend/build, browser interactions, six-width layouts and URL-prefix static preview checks pass. SMTP delivery and the contribution calendar still require backend configuration. LabQuest sandbox acceptance and Arogya real-device validation remain project-specific limitations.
 
-The server-rendered interface uses Jinja and native CSS/navigation. React and Three.js handle the optional 3D scenes. This keeps public content usable during JavaScript or GPU failures. GitHub Actions is the verification environment for npm, Docker, PostgreSQL, real local SMTP, browser screenshots and Lighthouse.
+A successful commit/push is not a live deployment claim. The deployment workflow still requires its configured host, runner and secrets; Render is configured to deploy after checks pass. The published website must be verified separately before reporting deployment success.
