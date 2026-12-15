@@ -49,12 +49,29 @@ addEventListener("scroll", () => {
 }, {passive:true});
 const cursorMedia = matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)");
 const cursor = $(".cursor");
-document.addEventListener("pointermove",e => {
-  if (!cursorMedia.matches) return;
-  cursor.style.display = "block";
-  cursor.style.transform = "translate(" + (e.clientX+12) + "px," + (e.clientY+13) + "px)";
-});
-document.documentElement.addEventListener("pointerleave",() => $(".cursor").style.display="none");
+if (cursor) {
+  const hideCursor = () => {
+    delete document.documentElement.dataset.customCursor;
+    cursor.style.display = "none";
+    cursor.classList.remove("is-hover");
+  };
+  document.addEventListener("pointermove",e => {
+    if (!cursorMedia.matches || e.pointerType === "touch" || e.target instanceof HTMLIFrameElement) {
+      hideCursor();
+      return;
+    }
+    // Hide the native pointer only once its replacement is visible.
+    cursor.style.transform = "translate3d(" + e.clientX + "px," + e.clientY + "px,0) translate(-50%,-50%)";
+    cursor.style.display = "block";
+    document.documentElement.dataset.customCursor = "true";
+    const target = e.target instanceof Element ? e.target : null;
+    cursor.classList.toggle("is-hover", Boolean(target?.closest("a,button,input,select,textarea,summary,[role=button]")));
+  }, {passive:true});
+  document.documentElement.addEventListener("pointerleave", hideCursor);
+  window.addEventListener("blur", hideCursor);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) hideCursor(); });
+  cursorMedia.addEventListener("change", hideCursor);
+}
 const contact = $("#contact-form");
 if (contact) contact.onsubmit = async e => {
   e.preventDefault(); const status = $("[role=status]",contact); const submit = $("button",contact);
