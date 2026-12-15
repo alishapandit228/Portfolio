@@ -16,6 +16,34 @@ if __name__=="__main__":
         expect(page.get_by_text("GID: 18447")).to_be_visible()
         expect(page.get_by_text("HackBite 4.0")).to_be_visible()
         expect(page.get_by_text("Top 5 Finalist")).to_be_visible()
+        # The visible cloud replaces the native pointer, even in narrow mouse windows.
+        for width in (1440, 650):
+            page.set_viewport_size({"width":width,"height":960})
+            page.mouse.move(40,120)
+            expect(page.locator(".cursor")).to_be_visible()
+            assert page.locator("body").evaluate("el => getComputedStyle(el).cursor") == "none"
+            link=page.locator('.actions a[href="/resume"]')
+            link.hover()
+            expect(page.locator(".cursor")).to_have_class("cursor is-hover")
+        page.set_viewport_size({"width":1440,"height":960})
+        with page.expect_popup() as opened:
+            page.locator('.actions a[href="/resume"]').click()
+        resume=opened.value
+        resume.wait_for_load_state()
+        expect(resume).to_have_url(base+"/resume")
+        expect(resume.locator("iframe")).to_have_attribute("src","/assets/media/resume.pdf")
+        pdf=resume.request.get(base+"/assets/media/resume.pdf")
+        assert pdf.ok and pdf.body().startswith(b"%PDF-")
+        resume.close()
+        expect(page).to_have_url(base+"/")
+        page.emulate_media(reduced_motion="reduce")
+        expect(page.locator(".cursor")).to_be_hidden()
+        assert page.locator("body").evaluate("el => getComputedStyle(el).cursor") != "none"
+        page.emulate_media(reduced_motion="no-preference")
+        page.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+        page.bring_to_front()
+        page.mouse.move(60,120)
+        expect(page.locator(".cursor")).to_be_visible()
         page.locator("#theme").select_option("day");page.reload()
         expect(page.locator("html")).to_have_attribute("data-theme","day")
         expect(page.locator(".boot")).to_be_hidden()
@@ -30,6 +58,9 @@ if __name__=="__main__":
         page.locator('.dock a[aria-label="Projects"]').click()
         page.locator('a.project').first.click()
         expect(page.get_by_role("heading",name="LabQuest",exact=True)).to_be_visible()
+        page.mouse.move(60,120)
+        expect(page.locator(".cursor")).to_be_visible()
+        assert page.locator("body").evaluate("el => getComputedStyle(el).cursor") == "none"
         page.goto(base+"/#about")
         page.get_by_role("button",name="Notebook").focus()
         expect(page.locator(".workspace [aria-live]")).to_contain_text("Linux")

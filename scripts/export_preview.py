@@ -23,7 +23,6 @@ css = (public / "site.css").read_text().replace("url(/art/", "url(art/")
 
 paths = ["/", "/blog", "/resume", "/status"]
 paths += ["/projects/" + p["slug"] for p in P["projects"]]
-paths += [f"/certificates/{i}" for i in range(len(P["certificates"]))]
 paths += ["/blog/" + p["slug"] for p in posts()]
 pages = {p: p.strip("/").replace("/", "-") + ".html" for p in paths}
 pages["/"] = "index.html"

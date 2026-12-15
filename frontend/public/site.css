@@ -748,9 +748,7 @@ iframe {
   .fig {
     font-size:8px;
   }
-  .cursor {
-    display:none!important;
-  }
+
 }
 @media(max-width:420px) {
   .cards {
@@ -903,6 +901,7 @@ main > section.journal {
   html[data-custom-cursor="true"], html[data-custom-cursor="true"] * { cursor:none !important; }
 }
 .cursor { will-change:transform; transition:font-size .14s ease,color .14s ease; filter:drop-shadow(0 2px 3px #59465f35); }
+.cursor svg { display:block; width:1.5em; height:1.125em; }
 .cursor.is-hover { font-size:21px; color:var(--accent); }
 .hero-name { font-size:clamp(70px,8.4vw,132px); letter-spacing:-.065em; text-transform:uppercase; white-space:nowrap; }
 .roles-heading { margin:34px 0 16px; }

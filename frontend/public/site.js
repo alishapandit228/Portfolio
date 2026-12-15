@@ -49,29 +49,28 @@ addEventListener("scroll", () => {
 }, {passive:true});
 const cursorMedia = matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)");
 const cursor = $(".cursor");
-if (cursor && cursorMedia.matches) {
-  document.documentElement.dataset.customCursor = "true";
+if (cursor) {
+  const hideCursor = () => {
+    delete document.documentElement.dataset.customCursor;
+    cursor.style.display = "none";
+    cursor.classList.remove("is-hover");
+  };
   document.addEventListener("pointermove",e => {
-    if (!cursorMedia.matches) return;
+    if (!cursorMedia.matches || e.pointerType === "touch" || e.target instanceof HTMLIFrameElement) {
+      hideCursor();
+      return;
+    }
+    // Hide the native pointer only once its replacement is visible.
+    cursor.style.transform = "translate3d(" + e.clientX + "px," + e.clientY + "px,0) translate(-50%,-50%)";
     cursor.style.display = "block";
-    cursor.style.transform = "translate3d(" + (e.clientX+12) + "px," + (e.clientY+13) + "px,0)";
-  }, {passive:true});
-  document.addEventListener("pointerover",e => {
+    document.documentElement.dataset.customCursor = "true";
     const target = e.target instanceof Element ? e.target : null;
     cursor.classList.toggle("is-hover", Boolean(target?.closest("a,button,input,select,textarea,summary,[role=button]")));
   }, {passive:true});
-  document.documentElement.addEventListener("pointerleave",() => {
-    cursor.style.display = "none";
-    cursor.classList.remove("is-hover");
-  });
-  cursorMedia.addEventListener("change",e => {
-    if (e.matches) document.documentElement.dataset.customCursor = "true";
-    else {
-      delete document.documentElement.dataset.customCursor;
-      cursor.style.display = "none";
-      cursor.classList.remove("is-hover");
-    }
-  });
+  document.documentElement.addEventListener("pointerleave", hideCursor);
+  window.addEventListener("blur", hideCursor);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) hideCursor(); });
+  cursorMedia.addEventListener("change", hideCursor);
 }
 const contact = $("#contact-form");
 if (contact) contact.onsubmit = async e => {

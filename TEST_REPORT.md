@@ -45,3 +45,15 @@ All verification steps passed in [GitHub Actions run 45440661689](https://github
 | total-blocking-time (ms) | 0 | 0 | 0 | 0 |
 
 Render launch configuration: parsed the blueprint, verified the single Free instance, checked shell syntax, and exercised startup with stand-in migration/server commands. Verified PostgreSQL driver selection, TLS parameter preservation, platform URL, port, version and rejection of invalid database URLs. Nine backend test groups passed locally. A live Render service and production mailbox have not been verified.
+
+## Personal portfolio verification
+
+Verified the existing ALISHA PANDIT hero and metadata, IEEE ITS Student Branch Vice Chair, Google Student Ambassador (GID: 18447), HackBite 4.0 Top 5 Finalist hosted by Global Institute of Technology, and absence of the Certificates section/navigation. These content changes were already present on main.
+
+- Backend: 9 tests and 13 subtests passed.
+- Frontend: Vitest passed; TypeScript and Vite production build passed (existing large chunk advisory).
+- Chromium browser suite passed, including actual résumé popup/PDF checks, single cloud cursor/native-pointer suppression at 1440px and 650px, reduced-motion fallback, project navigation, themes, desk controls and mobile layout.
+- Public pages checked at 320, 390, 650, 768 and 1440px: no horizontal overflow, failed asset requests or browser exceptions; homepage internal links and navigation anchors resolved. Desktop/mobile screenshots visually reviewed.
+- Static preview export passed after removing its obsolete certificates lookup.
+
+Touch and reduced-motion visitors retain native pointer behavior. Embedded PDF documents use their native viewer pointer. SMTP delivery and owner authentication were not re-tested in this local pass; existing backend tests cover their handlers.
