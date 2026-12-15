@@ -170,6 +170,36 @@ def verify_browser(url, local_root):
     print("Browser verification passed: new hero, portrait, theme/CSS, JS dialog/menu, four project pages, resume and mobile")
 
 
+def diagnose_release(url, local_root):
+    """Compare CDN variants with origin bytes without accepting modified content."""
+    base = url.rsplit("/", 1)[0] + "/"
+    local_root = Path(local_root)
+    for host in ("raw.githack.com", "rawcdn.githack.com", "raw.githubusercontent.com"):
+        for name in ("blog.html", "index.html", "site.css"):
+            target = urljoin(base.replace("raw.githack.com", host), name)
+            try:
+                request = Request(target, headers={"User-Agent": "Girl-in-the-Cloud-preview-verifier",
+                                                   "Accept-Encoding": "identity"})
+                with urlopen(request, timeout=15) as response:
+                    body = response.read()
+                    headers = {key: response.headers.get(key) for key in (
+                        "Content-Type", "Content-Encoding", "Age", "Cache-Control",
+                        "X-Githack-Cache-Status", "CF-Cache-Status"
+                    ) if response.headers.get(key)}
+                expected = (local_root / name).read_bytes()
+                offset = next((index for index, pair in enumerate(zip(expected, body))
+                               if pair[0] != pair[1]), min(len(expected), len(body)))
+                print("CDN byte diagnostic:", json.dumps({
+                    "url": target, "matches": expected == body, "headers": headers,
+                    "expected_bytes": len(expected), "actual_bytes": len(body),
+                    "first_difference": offset,
+                    "expected_excerpt": expected[max(0, offset-40):offset+200].decode("utf-8", "replace"),
+                    "actual_excerpt": body[max(0, offset-40):offset+200].decode("utf-8", "replace")
+                }), flush=True)
+            except Exception as error:
+                print(f"CDN byte diagnostic failed for {target}: {type(error).__name__}: {error}", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--url", required=True)
@@ -189,6 +219,8 @@ def main():
             break
         except Exception as error:
             print(f"Release verification attempt {attempt}/6 failed: {type(error).__name__}: {error}", flush=True)
+            if attempt == 1:
+                diagnose_release(arguments.url, arguments.directory)
             if attempt == 6:
                 raise
             time.sleep(10)
