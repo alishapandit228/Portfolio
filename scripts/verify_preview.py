@@ -104,6 +104,25 @@ def diagnose_alias(url, expected_index):
         return None
 
 
+def navigate(page, url):
+    page.goto(url, wait_until="networkidle", timeout=60000)
+    # The host may require its standard third-party-content disclosure once.
+    # Use the actual consent button; do not seed cookies or skip content checks.
+    if page.title().strip() == "External Content Notice | rawgit.hack":
+        notice = page.get_by_role("button", name="Open the page", exact=True)
+        if notice.count() != 1:
+            raise AssertionError("Unexpected CDN disclosure page")
+        notice.click()
+        page.wait_for_load_state("networkidle")
+        print("Accepted the CDN's standard external-content disclosure", flush=True)
+
+
+def check_export_metadata(root):
+    for filename in Path(root).glob("*.html"):
+        if "http://testserver" in filename.read_text():
+            raise AssertionError(f"Invalid test-server metadata in export: {filename.name}")
+
+
 def verify_browser(url, local_root):
     from bs4 import BeautifulSoup
     from playwright.sync_api import sync_playwright, expect
@@ -120,7 +139,7 @@ def verify_browser(url, local_root):
         page.on("pageerror", lambda error: errors.append(str(error)))
         context.on("response", lambda response: failures.append((response.status, response.url))
                    if response.status >= 400 else None)
-        page.goto(url, wait_until="networkidle", timeout=60000)
+        navigate(page, url)
         expect(page.get_by_role("heading", name=HERO, exact=True)).to_be_visible()
         page.locator("#theme").select_option("night")
         expect(page.locator("body")).to_have_css("background-color", "rgb(17, 18, 24)")
@@ -137,10 +156,10 @@ def verify_browser(url, local_root):
         expect(page.get_by_role("heading", name="DeployHub", exact=True)).to_be_visible()
         for filename in sorted(local_root.glob("projects-*.html")):
             title = BeautifulSoup(filename.read_text(), "html.parser").select_one("h1").get_text(" ", strip=True)
-            page.goto(urljoin(base, filename.name), wait_until="networkidle")
+            navigate(page, urljoin(base, filename.name))
             expect(page.get_by_role("heading", name=title, exact=True)).to_be_visible()
 
-        page.goto(url)
+        navigate(page, url)
         with page.expect_popup() as popup:
             page.locator('.actions a[href="resume.html"]').click()
         resume = popup.value
@@ -156,7 +175,7 @@ def verify_browser(url, local_root):
         phone = browser.new_page(viewport={"width": 390, "height": 844},
                                  is_mobile=True, has_touch=True, reduced_motion="reduce")
         phone.on("pageerror", lambda error: errors.append(str(error)))
-        phone.goto(url, wait_until="networkidle")
+        navigate(phone, url)
         expect(phone.get_by_role("heading", name=HERO, exact=True)).to_be_visible()
         assert phone.evaluate("document.documentElement.scrollWidth <= innerWidth")
         phone.locator("#menu-toggle").click()
@@ -207,6 +226,7 @@ def main():
     parser.add_argument("--directory", type=Path, default=Path("preview-output"))
     parser.add_argument("--branch-url")
     arguments = parser.parse_args()
+    check_export_metadata(arguments.directory)
     expected = json.loads((arguments.directory / MANIFEST).read_text())
     if expected["source_revision"] != arguments.source:
         raise AssertionError("Local export does not belong to the requested source revision")

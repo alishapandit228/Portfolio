@@ -1,11 +1,10 @@
 """Release identity and stale-file regressions; no external services required."""
-import hashlib
 import json
 from pathlib import Path
 import tempfile
 import unittest
 from urllib.parse import urlsplit
-from scripts.verify_preview import MANIFEST, REQUIRED, build_manifest, preview_url, verify_release
+from scripts.verify_preview import MANIFEST, REQUIRED, build_manifest, preview_url, verify_release, check_export_metadata
 
 SOURCE = "a" * 40
 PUBLISHED = "b" * 40
@@ -71,6 +70,15 @@ class PreviewReleaseTests(unittest.TestCase):
     def test_mutable_alias_cannot_be_verified_as_release(self):
         with self.assertRaises(ValueError):
             verify_release(URL.replace(PUBLISHED, "portfolio-preview"), self.expected, self.download)
+
+    def test_invalid_test_server_metadata_is_rejected(self):
+        (self.root / "index.html").write_text('<link rel="canonical" href="http://testserver/">')
+        with self.assertRaisesRegex(AssertionError, "test-server"):
+            check_export_metadata(self.root)
+
+    def test_preview_without_fake_origin_metadata_passes(self):
+        (self.root / "index.html").write_text('<meta name="robots" content="noindex,nofollow">')
+        check_export_metadata(self.root)
 
 
 if __name__ == "__main__":

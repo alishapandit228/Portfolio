@@ -62,6 +62,11 @@ with TestClient(app) as client:
             note = page.new_tag("p")
             note.string = "Interactive preview. The production API is offline here."
             detail.append(note)
+        # A no-index static preview has no authoritative production origin.
+        # Do not publish TestClient's http://testserver metadata or let CDN HTTPS
+        # rewriting alter those invalid canonical tags after integrity hashing.
+        for metadata in page.select('link[rel="canonical"], meta[property="og:url"], meta[property="og:image"], meta[property="og:image:alt"], meta[name="twitter:card"], script[type="application/ld+json"]'):
+            metadata.decompose()
         robots = page.new_tag("meta", attrs={"name":"robots", "content":"noindex,nofollow"})
         page.head.append(robots)
         (out / filename).write_text(str(page))
