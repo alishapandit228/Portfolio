@@ -1,6 +1,6 @@
 {
   "name": "Alisha Pandit",
-  "title": "Aspiring Cloud Engineer",
+  "title": "Software Engineering Student",
   "tagline": "Soft aesthetics. Strong architecture.",
   "github": "https://github.com/alishapandit228",
   "username": "alishapandit228",
@@ -8,69 +8,64 @@
   "email": "alishapandit228@gmail.com",
   "portrait": "/art/1000199425.png",
   "resume": "/assets/media/resume.pdf",
-  "intro": "I'm a B.E. Information Science and Engineering student at Sai Vidya Institute of Technology (VTU), Bengaluru, graduating in 2028. I enjoy building backend systems and understanding how code becomes a running service - from APIs and databases to container builds and routing. My current direction is Cloud Engineering, supported by hands-on software projects and continued study of Linux and cloud foundations.",
+  "intro": "I'm a B.E. Information Science and Engineering student at Sai Vidya Institute of Technology (VTU), graduating in 2028. I build software with Python, FastAPI, React and relational databases, and practise data structures and algorithms in C++. I enjoy tracing a request from the interface through an API to stored data, and explaining the design choices that make a workflow reliable. My cloud and container projects support that broader software engineering direction.",
   "workspace": {
     "Laptop": "Python is where my coding journey began. I practise data structures in C++.",
     "Books": "I study Information Science and Engineering at Sai Vidya Institute of Technology in Bengaluru.",
-    "Cloud": "My career goal is to become a cloud engineer.",
+    "Cloud": "I explore local container builds, health checks and routing through DeployHub; public cloud hosting is not claimed.",
     "Mug": "I enjoy figuring out how applications work behind the scenes.",
     "Frame": "I'm Alisha, an Information Science and Engineering student building and learning through software projects.",
-    "Notebook": "My current focus is Linux and cloud fundamentals."
+    "Notebook": "My current focus is C++ problem solving, Linux processes and computer networking fundamentals."
   },
   "skills": [
     [
       "Programming Languages",
       {
-        "Python": "Experienced with - API and application projects.",
-        "C": "Familiar with - programming fundamentals.",
-        "C++": "Familiar with - data structures practice.",
-        "Java": "Familiar with - basic programming."
-      }
-    ],
-    [
-      "Cloud Platforms",
-      {
-        "Oracle Cloud": "Familiar with - OCI Foundations Associate certification; no production cloud deployment claimed."
-      }
-    ],
-    [
-      "Backend Development",
-      {
-        "FastAPI": "Experienced with - project APIs and request validation.",
-        "REST APIs": "Experienced with - request/response workflows."
-      }
-    ],
-    [
-      "DevOps and Tools",
-      {
-        "Git / GitHub": "Experienced with - project version control.",
-        "Docker": "Experienced with - local project builds and containers; continuing to learn operations.",
-        "Caddy": "Experienced with - DeployHub reverse proxy route switching.",
-        "Linux": "Currently learning - permissions, processes and shell tools."
-      }
-    ],
-    [
-      "Databases",
-      {
-        "SQLite": "Experienced with - local application persistence.",
-        "PostgreSQL": "Experienced with - project schemas and persistence.",
-        "MongoDB": "Familiar with - database basics."
-      }
-    ],
-    [
-      "Web Technologies",
-      {
-        "React": "Experienced with - project interfaces.",
-        "HTML / CSS / JavaScript": "Experienced with - web interfaces.",
-        "Tailwind CSS": "Experienced with - project styling."
+        "C++": "Practice - arrays, maps and binary search in my DSA repository.",
+        "Python": "Practical use - backend APIs and application workflows.",
+        "Java": "Familiar with - basic programming; no advanced proficiency claimed."
       }
     ],
     [
       "Computer Science Fundamentals",
       {
-        "Data structures": "Familiar with - basic algorithms and practice.",
-        "DBMS": "Familiar with - relational data and database fundamentals.",
-        "Machine learning": "Familiar with - TF-IDF, cosine similarity and model evaluation."
+        "DSA": "Practice - data structures and algorithms in C++.",
+        "OOP": "Familiar with - classes and object modelling in Python projects.",
+        "DBMS": "Familiar with - relational models, keys and persistence.",
+        "Operating Systems": "Currently learning - Linux processes, permissions and isolation.",
+        "Computer Networks": "Currently learning - HTTP, reverse proxies and container networking."
+      }
+    ],
+    [
+      "Backend Development",
+      {
+        "FastAPI": "Practical use - typed API endpoints, validation and persistence.",
+        "REST APIs": "Practical use - request/response workflows.",
+        "Celery": "Practical use - background deployment jobs in DeployHub."
+      }
+    ],
+    [
+      "Databases",
+      {
+        "SQL": "Practical use - relational queries and SQL-backed application data.",
+        "PostgreSQL": "Practical use - project schemas and relational persistence.",
+        "SQLite": "Practical use - local application persistence."
+      }
+    ],
+    [
+      "Web Technologies",
+      {
+        "React": "Practical use - project interfaces and API integration.",
+        "HTML / CSS / JavaScript": "Practical use - web interfaces.",
+        "Tailwind CSS": "Practical use - project styling."
+      }
+    ],
+    [
+      "Developer Tools",
+      {
+        "Git / GitHub": "Practical use - project version control.",
+        "Docker": "Practical use - local images and containers; production operations not claimed.",
+        "Caddy": "Practical use - health-checked route switching in DeployHub."
       }
     ]
   ],
@@ -83,24 +78,22 @@
   "gallery": [],
   "learning": [
     {
-      "name": "Linux",
-      "status": "In progress",
-      "goal": "Understand permissions, processes and everyday shell tools.",
+      "name": "DSA in C++",
+      "status": "Practising",
+      "goal": "Work through array, map and search problems and explain time/space tradeoffs.",
       "resources": {
-        "Linux documentation": "https://docs.kernel.org/"
+        "My problem-solving repository": "https://github.com/alishapandit228/dsa"
       },
       "milestones": []
     },
     {
-      "name": "Cloud foundations",
+      "name": "Linux and networking",
       "status": "In progress",
-      "goal": "Connect networking, compute and storage concepts to a working deployment.",
+      "goal": "Understand processes, permissions, HTTP and reverse proxy routing through local software projects.",
       "resources": {
-        "Oracle Cloud documentation": "https://docs.oracle.com/en-us/iaas/"
+        "Linux documentation": "https://docs.kernel.org/"
       },
-      "milestones": [
-        "OCI Foundations certification"
-      ]
+      "milestones": []
     }
   ],
   "projects": [
@@ -120,7 +113,7 @@
       ],
       "problem": "Manual builds and routing changes make local application deployments difficult to repeat and inspect.",
       "solution": "Connect source checkout, image building, container startup and route switching in a tracked deployment workflow.",
-      "implementation": "Celery workers run Docker Buildx builds, launch resource-configured containers, and probe a candidate route through Caddy. The main route switches after health checks; failure handling restores the previous route. This is a trusted-source local platform, not a verified public hosting service.",
+      "implementation": "The React console submits requests to FastAPI; PostgreSQL stores deployment state and logs. Celery workers build images with Docker BuildKit, start a candidate container and health-check it through Caddy before switching the main route. A failed candidate check leaves the previous working route untouched; a failure during route configuration triggers restoration of that route. This is a local deployment platform for trusted source, not public cloud hosting.",
       "features": [
         "Approved GitHub source and framework detection",
         "Build logs and deployment state tracking",
@@ -135,7 +128,17 @@
       "challenge": "Avoid routing traffic to an unhealthy candidate and preserve the previous deployment on failure.",
       "future": "Validate more application types and deployment recovery cases.",
       "contribution": "Built the local source-to-container workflow and a console for tracking deployment state and logs.",
-      "source": "https://github.com/alishapandit228/DeployHub"
+      "source": "https://github.com/alishapandit228/DeployHub",
+      "decisions": [
+        "Run builds in Celery background jobs so long-running deployment work is separate from API requests.",
+        "Persist deployment states in PostgreSQL to make build progress and failures inspectable.",
+        "Probe candidate containers before route replacement; restore the previous route if configuration fails."
+      ],
+      "validation": "The public repository includes API, source-handling and routing tests plus a local deployment smoke runner. This portfolio review inspected that evidence; it did not run the project’s Docker stack.",
+      "resume_bullets": [
+        "Built a React/FastAPI deployment console with PostgreSQL state and Celery background jobs for Docker BuildKit image builds.",
+        "Health-checked candidate containers before Caddy route switching, preserving the previous working route on failed checks. Local platform; not public cloud hosting."
+      ]
     },
     {
       "slug": "labquest",
@@ -145,7 +148,7 @@
       "status": "In development - sandbox validation pending",
       "stack": [
         "React",
-        "Monaco",
+        "Monaco Editor",
         "FastAPI",
         "PostgreSQL"
       ],
@@ -154,7 +157,7 @@
       "implementation": "Faculty publish assignments and manage private tests; students join classrooms, use a Monaco coding environment and view results. Attendance and grading workflows exist in code. The execution service fails closed when sandbox checks fail; secure live execution and end-to-end grading still require acceptance on a capable Docker host.",
       "features": [
         "Faculty assignments and private test management",
-        "Student coding interface and result tracking",
+        "Student editor, submissions and result tracking",
         "Session attendance and classroom permissions"
       ],
       "flow": [
@@ -165,34 +168,17 @@
       "challenge": "Keep untrusted student programs isolated and hidden test cases private.",
       "future": "Complete enforced Docker sandbox and end-to-end grading acceptance before enabling student execution.",
       "contribution": "Developed faculty/student interfaces and API workflows for lab assignments, private tests, attendance and results.",
-      "source": "https://github.com/alishapandit228/LabQuest"
-    },
-    {
-      "slug": "arogya-caller",
-      "name": "Arogya Caller",
-      "art": "booth",
-      "summary": "An appointment-request assistant that helps collect and validate details before saving a request.",
-      "status": "Prototype - source not shared",
-      "stack": [
-        "FastAPI",
-        "SQLite",
-        "Ollama"
+      "source": "https://github.com/alishapandit228/LabQuest",
+      "decisions": [
+        "Keep faculty-only tests out of student responses through classroom and role permissions.",
+        "Separate submission handling from grading work, and refuse execution when sandbox checks fail.",
+        "Use PostgreSQL to connect classrooms, assignments, sessions and attendance records."
       ],
-      "problem": "Appointment requests need consistent details before they can be recorded.",
-      "solution": "Guide request collection and validate the information before persistence.",
-      "contribution": "Built an appointment-request assistant with validation and local data storage, as documented in my existing résumé.",
-      "implementation": "The prototype combines a FastAPI backend, a local Ollama model and SQLite persistence. Source code and internal implementation details are not shared here. No public deployment is claimed.",
-      "features": [
-        "Guided appointment-request collection",
-        "Input validation before persistence"
-      ],
-      "flow": [
-        "Appointment request",
-        "Validated details",
-        "Stored request"
-      ],
-      "challenge": "Keep request details consistent before storage.",
-      "future": "Evaluate the prototype workflow with representative requests."
+      "validation": "Portal, attendance and grading paths have automated test coverage in the project repository. Secure live execution and end-to-end grading acceptance remain pending on a Docker host that enforces isolation.",
+      "resume_bullets": [
+        "Developed React/Monaco Editor and FastAPI workflows for faculty assignments, private tests, student submissions and attendance with PostgreSQL.",
+        "Implemented grading workflows with fail-closed execution checks; secure sandbox and live grading acceptance remain pending."
+      ]
     },
     {
       "slug": "ai-resume-analyser",
@@ -221,7 +207,55 @@
       "challenge": "Explain keyword coverage alongside the underlying match score.",
       "future": "Evaluate scoring against a broader sample of job descriptions.",
       "source": "https://github.com/alishapandit228/ai_resume_analyser",
-      "contribution": "Built the résumé parsing, matching and feedback workflow with a React dashboard and FastAPI backend."
+      "contribution": "Built the résumé parsing, matching and feedback workflow with a React dashboard and FastAPI backend.",
+      "decisions": [
+        "Separate parsing, skill extraction, matching and feedback into modules to make individual scoring rules inspectable.",
+        "Combine TF-IDF cosine similarity with weighted matching rather than treating keyword overlap as the whole result.",
+        "Keep heuristic ATS-style feedback separate from compatibility scores; neither is an employer ATS verdict."
+      ],
+      "validation": "The public repository contains parser and matching tests. Model accuracy or employer screening outcomes are not established by these checks.",
+      "resume_bullets": [
+        "Built PDF/DOCX parsing, skill extraction and job matching using TF-IDF cosine similarity and weighted skill, experience, education, project and keyword scores.",
+        "Presented skill gaps and a learning roadmap in React; ATS-style feedback is heuristic, not an employer ATS verdict."
+      ]
+    },
+    {
+      "slug": "arogya-caller",
+      "name": "Arogya Caller",
+      "art": "booth",
+      "summary": "A local information-collection assistant with text/voice workflows, validated request details and SQLite persistence.",
+      "status": "Local prototype - device validation pending",
+      "stack": [
+        "FastAPI",
+        "SQLite",
+        "Ollama",
+        "Local speech processing"
+      ],
+      "problem": "Appointment requests need consistent details before they can be recorded.",
+      "solution": "Guide request collection and validate the information before persistence.",
+      "contribution": "Built FastAPI collection workflows with local LLM integration, validation and SQLite persistence, with browser voice support in the prototype.",
+      "implementation": "The local prototype supports role-based information collection and appointment-request workflows, with voice transcription and speech output around a local LLM. Validation and explicit confirmation govern saved records. It records requests rather than booking appointments. Real-device voice/model validation remains pending; source code and internal implementation details are not shared here.",
+      "features": [
+        "Role-based information collection",
+        "Local speech transcription and response audio",
+        "Validation, confirmation and SQLite persistence"
+      ],
+      "flow": [
+        "Text or browser voice input",
+        "Local speech and LLM processing",
+        "Validated and confirmed request",
+        "SQLite record"
+      ],
+      "challenge": "Keep model-generated details subject to validation and confirmation while handling local speech/model failures.",
+      "future": "Complete real-device voice and model validation before relying on the local prototype.",
+      "decisions": [
+        "Use local speech and model processing for the prototype rather than claiming a hosted calling service.",
+        "Validate proposed details and require confirmation before treating a request as complete."
+      ],
+      "validation": "Reviewed the accessible implementation for voice adapters and role-based workflow support. Hardware/model acceptance was not executed in this portfolio task; source remains unlinked.",
+      "resume_bullets": [
+        "Built FastAPI/SQLite role-based collection workflows with local Ollama integration, validated request details and browser voice adapters. Local prototype; device validation pending."
+      ]
     }
   ],
   "roles": [
@@ -242,7 +276,7 @@
       "organizer": "Global Institute of Technology"
     }
   ],
-  "summary": "Information Science and Engineering student building backend applications and local deployment workflows with Python, FastAPI and Docker. Interested in cloud infrastructure, deployment automation and software engineering.",
+  "summary": "Information Science and Engineering student building Python/FastAPI services, React interfaces and database-backed applications. Practises data structures and algorithms in C++; project work includes background jobs, deployment health checks and validated API workflows. Seeking SDE internships focused on reliable software and backend systems.",
   "education": {
     "degree": "B.E. Information Science and Engineering",
     "institution": "Sai Vidya Institute of Technology (VTU)",
@@ -263,5 +297,6 @@
     "Oracle Cloud Infrastructure 2025 Foundations Associate",
     "IBM AI Fundamentals"
   ],
-  "phone": "+91 7989204532"
+  "phone": "+91 7989204532",
+  "resume_headline": "SDE INTERNSHIPS | BACKEND & FULL-STACK DEVELOPMENT"
 }

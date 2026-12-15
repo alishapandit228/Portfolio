@@ -68,3 +68,17 @@ Touch and reduced-motion visitors retain native pointer behavior. Embedded PDF d
 - Actual external SMTP delivery is not configured or claimed. The backend's local/mocked delivery and failure behavior are tested. LinkedIn/email addresses come from the owner; authenticated LinkedIn profile availability is not independently tested.
 
 The Cloud workspace became read-only during final verification. The same modified checkout was copied to temporary memory storage to complete testing and publish through the authorized GitHub integration. No unrelated repository was created.
+
+## SDE internship revision
+
+Verified against main commit 213eafae7a78fe14d100c62f791fab758081f3fd before editing. The preserved checkout matched every tracked GitHub blob. Rechecked public DeployHub, LabQuest and Resolve revisions and C++ DSA examples; reviewed accessible Arogya voice and role workflow support without publishing its source/link.
+
+- Backend: 10 tests and 13 subtests pass.
+- Frontend: existing Vitest test passes; `npm run build` passes TypeScript `tsc --noEmit` and Vite build. The pre-existing optional Three.js chunk-size advisory remains; no lint command is configured.
+- Browser suite passes: desktop/mobile navigation, cloud cursor, themes, 3D toggle, interactive skill/desk controls, actual résumé popup and PDF loading, disabled unconfigured contact form.
+- Layout/asset audit passes at 320, 390, 650, 768 and 1440px across the homepage, blog, résumé, status and four project pages. No horizontal overflow, failed requests or uncaught browser exceptions; homepage navigation anchors and internal links resolve.
+- Updated PDF: one page, embedded fonts, selectable/extractable text and six correct URI annotations (email, GitHub profile, LinkedIn, three public project sources). No Arogya source link. Final PDF, desktop, mobile and social preview visually inspected. README screenshots refreshed.
+- Contact email links use the owner's verified address; SMTP credentials are still absent, so actual external mail delivery is not claimed. LabQuest secure sandbox and Arogya real-device validation remain project acceptance tasks, not portfolio test results.
+- Reviewed the Git diff against the verified previous checkout. Preserved name branding, soft aesthetic, cloud cursor, new-tab résumé, privacy behavior, verified education/roles/achievements and hidden empty blog. Project résumé bullets now live in shared JSON rather than a duplicate builder dictionary.
+
+The selected workspace remains read-only. Tests and builds used the same existing repository in temporary memory storage with unchanged dependency versions and writable Vite caches. Publication uses the authorized GitHub integration; no new remote repository is created.

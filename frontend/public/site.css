@@ -927,3 +927,6 @@ main > section.journal {
 .contact-note { font-size:14px; }
 
 .link-arrow { display:inline-block; vertical-align:-.08em; flex-shrink:0; }
+
+.credentials { margin:22px 0; }
+.credentials ul { padding-left:20px; line-height:1.65; }

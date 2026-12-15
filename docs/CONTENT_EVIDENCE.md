@@ -12,12 +12,20 @@ Project implementation review (public repositories):
 DeployHub: README, worker/tasks.py and worker/source.py confirm BuildKit builds, deployment states, candidate health checks and Caddy routing.
 LabQuest: README, backend/app/api/routes/portal.py, services/assignments.py, services/sandbox.py and tests confirm portal/attendance/grading code; live sandbox acceptance remains pending per its README.
 Resolve: app/services/parser.py, matcher.py and ats.py confirm PDF/DOCX parsing, TF-IDF and weighted rules. Scores are heuristic, not an employer ATS result.
-Arogya Caller: only the existing owner-confirmed résumé description is published. No source link or private source material is included. Individual contribution wording is based on that résumé, supported by the owner's project repositories; team contribution history was not independently audited.
+Arogya Caller: accessible README and code were checked for local LLM, role-based collection, browser voice, transcription and speech-output support. Only a high-level description is published. No source link, code excerpts, credentials or confidential details are included. Real-device/model acceptance remains pending. Individual contribution wording is based on that résumé, supported by the owner's project repositories; team contribution history was not independently audited.
 
 ## Rebuild the résumé
 
-Install `reportlab>=4.4,<5` in a local Python environment, then run `python scripts/build_resume.py`. Shared facts, skills and project order come from content/portfolio.json. Project résumé bullets live in the builder for concise one-page formatting. Check the PDF remains one page, extractable and readable after edits. Fonts are embedded from ReportLab's bundled Vera family. The public view and download both use frontend/public/media/resume.pdf.
+Install `reportlab>=4.4,<5` in a local Python environment, then run `python scripts/build_resume.py`. Shared facts, skills and project order come from content/portfolio.json. Project résumé bullets live in each project’s resume_bullets field in the shared JSON for consistent one-page formatting. Check the PDF remains one page, extractable and readable after edits. Fonts are embedded from ReportLab's bundled Vera family. The public view and download both use frontend/public/media/resume.pdf.
 
 ## Publishing
 
-Blog promotion and its dock link appear only when a real article is published. Direct blog routes remain supported. The contact form is disabled until SMTP_HOST, MAIL_FROM and MAIL_TO are configured; use a TLS-enabled SMTP service with backend-only credentials and verify actual delivery before relying on it. Email and LinkedIn links use owner-supplied addresses. No public live project deployments are claimed. Certifications remain on the résumé; the removed Certificates portfolio section stays removed.
+Blog promotion and its dock link appear only when a real article is published. Direct blog routes remain supported. The contact form is disabled until SMTP_HOST, MAIL_FROM and MAIL_TO are configured; use a TLS-enabled SMTP service with backend-only credentials and verify actual delivery before relying on it. Email and LinkedIn links use owner-supplied addresses. No public live project deployments are claimed. Verified certification names appear on the résumé and in a compact About credentials list; the removed certificate gallery stays removed.
+
+## SDE positioning review
+
+The latest SDE request supersedes the earlier cloud-first headline. The cloud artwork, tagline, contact handling, single cloud cursor, existing roles, achievement and accurate education values are preserved.
+
+C++ practice is supported by the public [DSA repository](https://github.com/alishapandit228/dsa), including map-based Two Sum and binary search in a rotated array. No solved-problem count or performance claim is added. Python/FastAPI, React, SQL/PostgreSQL and local Docker usage are supported by project implementation. Java remains basic familiarity. OOP/DBMS are labelled familiarity; OS and Computer Networks are learning areas. Kubernetes, Terraform and AWS are not added.
+
+The accessible DeployHub, LabQuest and Resolve main revisions still match those linked above. Arogya’s source stays unlinked at the owner's request, regardless of connector visibility. This task changes presentation in the portfolio repository only; it does not modify or claim to revalidate those projects' runtimes.

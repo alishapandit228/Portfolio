@@ -106,10 +106,10 @@ class PortfolioTests(unittest.TestCase):
         self.assertIn('linkedin.com/in/alisha-pandit-379a7235a/',home)
         self.assertIn('<fieldset disabled>',home)
         self.assertIn('CGPA 7.54',home)
-        self.assertEqual([p['slug'] for p in main.P['projects']],['deployhub','labquest','arogya-caller','ai-resume-analyser'])
+        self.assertEqual([p['slug'] for p in main.P['projects']],['deployhub','labquest','ai-resume-analyser','arogya-caller'])
         private=self.client.get('/projects/arogya-caller').text
         self.assertNotIn('github.com/alishapandit228/arogya',private)
-        self.assertIn('Source code and internal implementation details are not shared',private)
+        self.assertIn('source code and internal implementation details are not shared',private)
         with patch.dict(os.environ,{'SMTP_HOST':'mail','MAIL_FROM':'sender@example.org','MAIL_TO':'owner@example.org'}):
             self.assertNotIn('<fieldset disabled>',self.client.get('/').text)
 

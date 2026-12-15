@@ -1,8 +1,10 @@
 """Render a real 1200 × 630 social sharing card during setup."""
 from pathlib import Path
+import json
 from PIL import Image, ImageDraw, ImageFont
 ROOT=Path(__file__).resolve().parents[1]
 def generate():
+    profile=json.loads((ROOT/"content/portfolio.json").read_text())
     im=Image.new("RGB",(1200,630));d=ImageDraw.Draw(im)
     for x in range(1200):
         t=x/1199
@@ -12,6 +14,7 @@ def generate():
         except OSError:return ImageFont.load_default(size=size)
     ink="#59465f"
     d.text((90,72),"A L I S H A   P A N D I T",font=font("DejaVuSans.ttf",22),fill=ink)
+    d.text((90,112),profile["title"].upper()+" · SDE INTERNSHIPS",font=font("DejaVuSans.ttf",18),fill=ink)
     d.text((78,156),"ALISHA",font=font("DejaVuSerif.ttf",112),fill=ink)
     d.text((78,269),"PANDIT.",font=font("DejaVuSerif-Italic.ttf",112),fill=ink)
     d.text((88,507),"Soft aesthetics. Strong architecture.",font=font("DejaVuSans.ttf",30),fill=ink)

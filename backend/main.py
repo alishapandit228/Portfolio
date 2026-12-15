@@ -73,7 +73,7 @@ def render(request,title,*,template="page.html",status=200,**context):
     return HTMLResponse(html,status_code=status)
 
 @app.get("/")
-def home(request:Request):return render(request,"Portfolio",template="home.html",articles=posts())
+def home(request:Request):return render(request,"Software Engineering Portfolio",template="home.html",articles=posts())
 
 @app.get("/projects/{slug}")
 def project(request:Request,slug:str):

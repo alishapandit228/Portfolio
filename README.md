@@ -1,10 +1,10 @@
 # Alisha Pandit — Personal Portfolio
 
-**Alisha Pandit · Aspiring Cloud Engineer**
+**Alisha Pandit · Software Engineering Student · SDE Internship Candidate**
 
 Soft aesthetics. Strong architecture.
 
-A personal portfolio built around an illustrated cloud atlas. Four project islands open individual engineering case studies. A miniature desk, architecture layers and achievement diary introduce Alisha’s work, leadership roles and achievements.
+An SDE-focused personal portfolio built around an illustrated cloud atlas. Four project islands open individual engineering case studies. A miniature desk, architecture layers and achievement diary introduce Alisha’s work, leadership roles and achievements.
 
 ![Desktop portfolio homepage](docs/screenshots/desktop.webp)
 
@@ -60,3 +60,7 @@ Edit the personal content in `content/portfolio.json`. Place Markdown articles i
 ## Résumé and recruiter content
 
 See [content evidence and résumé rebuild instructions](docs/CONTENT_EVIDENCE.md). The one-page résumé and portfolio share profile data in `content/portfolio.json`.
+
+The project order is DeployHub, LabQuest, Resolve and Arogya Caller in both the résumé and portfolio. Case studies cover the problem, contribution, workflow, technical decisions and validation limits. C++ DSA practice is linked; Java stays basic familiarity, while OS/networking remain learning areas. Verified OCI and IBM credentials appear in About and on the résumé, without restoring the removed certificate gallery.
+
+To rebuild the one-page PDF, install `reportlab>=4.4,<5` and run `python scripts/build_resume.py`. Concise project bullets are stored in the same JSON as the case studies. Check one-page layout and links after editing.

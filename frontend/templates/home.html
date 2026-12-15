@@ -68,6 +68,7 @@
 <h2>Meet Alisha<br><em>beyond the code.</em>
 </h2>
 <p>{{ p.intro }}</p>
+<div class="credentials"><h3>Verified credentials</h3><ul>{% for credential in p.certifications %}<li>{{ credential }}</li>{% endfor %}</ul></div>
 {% if p.portrait %}
 <img class="portrait" src="{{ p.portrait }}" alt="Alisha Pandit">
 {% else %}
@@ -89,7 +90,7 @@
 <section id="skills" class="wrap block split">
 <div>
 <div class="eyebrow"><i></i> SKILLS ARCHITECTURE</div>
-<h2>From code<br><em>to cloud.</em>
+<h2>From logic<br><em>to systems.</em>
 </h2>
 <p>Project experience, basic familiarity and current learning are labelled separately. Select a technology for context.</p>
 <h3>Currently learning</h3>

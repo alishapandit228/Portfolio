@@ -27,12 +27,16 @@
 </div>
 </section>
 <section>
-<h2>Architecture</h2><small>{{ 'DOCUMENTED DATA FLOW' if project.source else 'CONCEPTUAL DATA FLOW' }}</small>
+<h2>Architecture</h2><small>DOCUMENTED WORKFLOW</small>
 <ol class="flow">
 {% for n in project.flow %}
 <li>{{ n }}</li>
 {% endfor %}
 </ol>
+<h2>Technical decisions</h2>
+<ul>{% for decision in project.decisions %}<li>{{ decision }}</li>{% endfor %}</ul>
+<h2>Validation and limitations</h2>
+<p>{{ project.validation }}</p>
 </section>
 {% for s in project.screenshots %}
 <img src="{{ s.src }}" alt="{{ s.alt }}">
