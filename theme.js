@@ -3,11 +3,12 @@
     const hour = new Date().getHours();
     document.documentElement.dataset.theme = mode === "auto" ? (hour >= 6 && hour < 18 ? "day" : "night") : mode;
   }
-  let mode = "auto";
+  let mode = "night";
   try { mode = localStorage.getItem("theme") || mode; } catch {}
   apply(mode);
   document.addEventListener("DOMContentLoaded", () => {
     const select = document.querySelector("#theme");
+    if (!select) return;
     select.value = mode;
     select.onchange = () => {
       mode = select.value;
