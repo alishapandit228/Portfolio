@@ -1,5 +1,5 @@
 {
-  "source_revision": "2f193cd391ef0069b845764973a7b7f42e581996",
+  "source_revision": "d400930f53c22457e052f4d0cb550d262de6237f",
   "files": {
     "art/1000199425.png": {
       "sha256": "2ebb8314a6931ae47a371723c166d125cb57af8314c31c0bf54ccd52ee100c1f",
@@ -54,8 +54,8 @@
       "bytes": 26274
     },
     "blog.html": {
-      "sha256": "edac65cb6700db2bdfcd6c2360b6df782d231ac01168006b5c797d361f1b5809",
-      "bytes": 5669
+      "sha256": "a752b997ec8a77f2cbebd7a95aff48b11a40e60f631caab218cab2c7ad57ae59",
+      "bytes": 4763
     },
     "enhanced/assets/RoundedBox-0oRUabTI.js": {
       "sha256": "ed89bd9f2d2836c7d28864fac9607f228d5abf66568c4fe81dd36a3e0630a796",
@@ -118,36 +118,36 @@
       "bytes": 3119
     },
     "index.html": {
-      "sha256": "7734df15ae0a9fe824de961113d350c7029fb3880cb9bde38388918391ad12b8",
-      "bytes": 48080
+      "sha256": "53f1b3688574bd22aa6f36759bb08febe11ca0c5bb4bb8fb3cc62100ac108e7b",
+      "bytes": 47068
     },
     "media/resume.pdf": {
       "sha256": "c8427e222b5d64f4975e1e7eb0e5b1b9715dd897960d286894ea4ecc5140121a",
       "bytes": 45468
     },
     "projects-ai-resume-analyser.html": {
-      "sha256": "7c12b8c21cf7cd87cb877276b91678c863b1a05b55917acf41b1f3a449ccf3ca",
-      "bytes": 7179
+      "sha256": "81d37907a707961c60f67cf115a9699e7568951cd25f40d620a0c4d62b7139d7",
+      "bytes": 6469
     },
     "projects-arogya-caller.html": {
-      "sha256": "27944ba79c9914779f22ed57b5010187ad6d38721051189924dcb4df1b3825c9",
-      "bytes": 7146
+      "sha256": "4b694aaa35f39ee8c3467bad25f4bd8638a06f2e1226170719cebac9ce8423d5",
+      "bytes": 6455
     },
     "projects-deployhub.html": {
-      "sha256": "95aef8bce4a967127dbdcf7d795c8a5b460ca552ea15832aa782439ae9c901c7",
-      "bytes": 7536
+      "sha256": "fca73d2b3028d19024de81f7a166e09d3919b83df30a6cde9481a71aa0a49791",
+      "bytes": 6860
     },
     "projects-labquest.html": {
-      "sha256": "c618db988edb352c2afc04abd5bb9e53021caf4e22e5f9916f52e39ec1eccae2",
-      "bytes": 7259
+      "sha256": "adc9fbf83ac7ed0cb7dc09a8d76e54c3594655aea1c4f467f089c17c85d4912c",
+      "bytes": 6594
     },
     "redesign.js": {
       "sha256": "79dd691056be50543ccf6e2e7b16ab6b9d4a0ae18d380a913533e0869fbed248",
       "bytes": 5895
     },
     "resume.html": {
-      "sha256": "dc23f303c6e944ad9968658c829eac818dffab9c05188cc4468fb26b18a2a903",
-      "bytes": 5831
+      "sha256": "14e54816e168bd433bb37063d59d655350f36cbf628f4cfd09e6feb6912d7fc3",
+      "bytes": 4907
     },
     "site.css": {
       "sha256": "e290e0bfd3ea1bec341f9d21510e85a67f3edef18abca58f730ef4f9dad939dc",
@@ -158,8 +158,8 @@
       "bytes": 6978
     },
     "status.html": {
-      "sha256": "ab4451902ea6432461b5618df1cc0caf335add21ee3745eb205133a079a2db93",
-      "bytes": 5698
+      "sha256": "145387ca5da7dd618c3bdb4dcc6dbf2c7e07dc2c99aacf9c6944544961ce7607",
+      "bytes": 4789
     },
     "theme.js": {
       "sha256": "13f400d690d444a0f528351fb9bbe0f91c0755896939bd4c0127771ef535eeb8",
