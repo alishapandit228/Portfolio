@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></g></symbol>
-<symbol id="cloud" viewBox="0 0 24 24"><path d="M7 19a5 5 0 0 1-.7-10A6 6 0 0 1 18 8a5.5 5.5 0 1 1 .5 11Z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="ap" viewBox="0 0 24 24"><path d="M2.5 18 7.5 6 12.5 18M4.3 14h6.4M14.5 18V6h3a4 4 0 0 1 0 8h-3" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="4" r="1" fill="#90d8dc"/></symbol>
 <symbol id="code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12M3 7l9 5 9-5M7 4.8l10 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
 <symbol id="check" viewBox="0 0 24 24"><path d="m8 12 3 3 6-7M21 12a9 9 0 1 1-5-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>

@@ -1,5 +1,5 @@
 {
-  "source_revision": "f638b2aa77cc1159843cfa6d983401d9b4dc1776",
+  "source_revision": "b53638d8879002374a3e0a637ed31fc763c02503",
   "files": {
     "art/1000199425.png": {
       "sha256": "2ebb8314a6931ae47a371723c166d125cb57af8314c31c0bf54ccd52ee100c1f",
@@ -8,6 +8,10 @@
     "art/alisha-pandit.webp": {
       "sha256": "2b08bd0ad7182827128d2bb0d6813ff6059d06347f70bfc0769d9aa45d6f08d5",
       "bytes": 59462
+    },
+    "art/ap-monogram.svg": {
+      "sha256": "03286960a12039b9ad019666491a27a586f0e3f8c5e2c8ab5c6a20f8e5dc9f24",
+      "bytes": 467
     },
     "art/booth.svg": {
       "sha256": "0e8bb751b1e6fdaec8bc7e028149d3c2e0d517d4b9ed9786dbdc5eee067ab813",
@@ -18,8 +22,8 @@
       "bytes": 15098
     },
     "art/favicon.svg": {
-      "sha256": "d2e87f4882d5923d8ea15a6492a8d9c0ce29c662267fa9f1c5bfca0ca25c0a9a",
-      "bytes": 289
+      "sha256": "03286960a12039b9ad019666491a27a586f0e3f8c5e2c8ab5c6a20f8e5dc9f24",
+      "bytes": 467
     },
     "art/hero.svg": {
       "sha256": "1cdc83915497f7d24d7b45620eb04075a5aefbd03925442d7249893e17264401",
@@ -46,16 +50,16 @@
       "bytes": 453
     },
     "art/ui.svg": {
-      "sha256": "5ff5459a4e0f2ece6ec028d47155e01817fd1c15b9d64d714a967ad9e4b65813",
-      "bytes": 2674
+      "sha256": "64ea6e5b84ca0ebecafc037f3558893e9f3a2db2439325bec4fa8bf4eda1df20",
+      "bytes": 2768
     },
     "art/workspace.svg": {
       "sha256": "3a2811f9be389d3eba1629461683fe2eb176fd6dfbf82f43a37628d644c6d79e",
       "bytes": 26274
     },
     "blog.html": {
-      "sha256": "b480bfa148f13db842f30fde98a1becd450340f409009e8a351eefb14bdbe4a6",
-      "bytes": 4550
+      "sha256": "302155f198d53dbeccbdff45a38f8e01cf874495bd72b287bf0206febd2c610a",
+      "bytes": 4548
     },
     "enhanced/assets/RoundedBox-0oRUabTI.js": {
       "sha256": "ed89bd9f2d2836c7d28864fac9607f228d5abf66568c4fe81dd36a3e0630a796",
@@ -118,48 +122,44 @@
       "bytes": 3119
     },
     "index.html": {
-      "sha256": "1c46203567279cd7467bdd182659512d90ae21e6a115dfd06c45684ff16d8761",
-      "bytes": 46483
+      "sha256": "20712c71813d7bc42cd8e6a58d89ba67393491355a4a6ab4e75a674d542d2c0b",
+      "bytes": 46520
     },
     "media/resume.pdf": {
       "sha256": "7af4db04eb8510d255c2be272f98c33dc03c9c444331bab0057add4ff2e43c4b",
       "bytes": 45316
     },
     "projects-ai-resume-analyser.html": {
-      "sha256": "dcca1d10655eba140ee59b0ed757715ab905d22fd2eba98ddd4c15770c68a78b",
-      "bytes": 6256
+      "sha256": "68066f2288f0eb775e92e73707731d1479b691f6696176da54a77b29142be437",
+      "bytes": 6254
     },
     "projects-arogya-caller.html": {
-      "sha256": "210d938586ae5146d8c4aa2647e35967938fb057f116712abe75444771b44786",
-      "bytes": 6242
+      "sha256": "3afbfd3baa9c96913a4273723df25a67824ea647c0c0da73e03e257b787863ef",
+      "bytes": 6240
     },
     "projects-deployhub.html": {
-      "sha256": "0889c565d87352194fd186e9c97f473731597d6424b784a742a8ce61ca420b2a",
-      "bytes": 6647
+      "sha256": "9178c07318a428c019f5991be6bf639543d33bb9475743ecd17c1ad11589d9ac",
+      "bytes": 6645
     },
     "projects-labquest.html": {
-      "sha256": "509018fd043a120c2f7970a2547f3d3e6d4289bf8f286b73d75fa6248a84c31a",
-      "bytes": 6381
+      "sha256": "3043e060b9e2ef129f438b5f0890cd5776988b24e60cdee23a5217b77df6a7b4",
+      "bytes": 6379
     },
     "redesign.js": {
       "sha256": "79dd691056be50543ccf6e2e7b16ab6b9d4a0ae18d380a913533e0869fbed248",
       "bytes": 5895
     },
-    "resume.html": {
-      "sha256": "1ee47aecb0aee0617da53b20389f992fb45cf11cf4f7d574f1368b34c535bdf5",
-      "bytes": 4694
-    },
     "site.css": {
-      "sha256": "0558699f9b5f7fadeb5f3af0029189a36a9cdce4f34ebfa0c9be6e8b22ab451a",
-      "bytes": 42718
+      "sha256": "b598600f4fb28a5b920b252fb63a44b1c6b09fce869ef9b085bd01ad47193304",
+      "bytes": 42721
     },
     "site.js": {
       "sha256": "9ac75522f1454c59de784d76dce93487f26dabe73ace72f117c7d9a9ece65623",
       "bytes": 6978
     },
     "status.html": {
-      "sha256": "824dc0fbcf0f95c114c6f3c54724c50c5448d99c159b0c4793f68636188912d6",
-      "bytes": 4576
+      "sha256": "f00079b6096798793a839df6691cb119d188ab91a3b29b82395b3289d447ba54",
+      "bytes": 4566
     },
     "theme.js": {
       "sha256": "13f400d690d444a0f528351fb9bbe0f91c0755896939bd4c0127771ef535eeb8",
