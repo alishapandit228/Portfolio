@@ -2,7 +2,7 @@
 
 ## Identity
 
-Alisha Pandit is the portfolio identity throughout the hero, navigation, footer and sharing metadata. The tagline remains “Soft aesthetics. Strong architecture.” The existing photograph, original project facts, résumé and optional interactive desk/atlas are preserved.
+Alisha Pandit is the portfolio identity throughout the hero, navigation, footer and sharing metadata. The custom AP monogram replaces the cloud identity icon in every branding placement and the favicon. The tagline remains “Soft aesthetics. Strong architecture.” The existing photograph, original project facts, résumé and optional interactive desk/atlas are preserved.
 
 The reference repository was reviewed for hierarchy, editorial composition, project exploration and interaction patterns. Its markup, styles and assets were not copied into this implementation. The portrait orbit, custom technical sketches, violet/cyan palette and shared Jinja case-study components form this portfolio’s own design.
 

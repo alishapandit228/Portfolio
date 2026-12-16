@@ -2491,7 +2491,7 @@ html[data-motion=paused] .hero:before {
 }
 
 .contact-direct { border-left:1px solid var(--line);padding-left:35px;align-self:center; }
-.contact-cloud { display:block;color:var(--accent);margin-bottom:25px; }
+.contact-monogram { display:block;color:var(--accent);margin-bottom:25px; }
 .contact-direct h3 { font-size:30px;line-height:1.25;margin:18px 0; }
 .contact-direct>p:not(.tiny-label) { font-size:12px;margin:18px 0 24px;max-width:300px; }
 .contact-direct>.text-link { display:flex;font-size:11px;margin-top:22px; }

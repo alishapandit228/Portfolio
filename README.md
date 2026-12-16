@@ -39,6 +39,7 @@ Restart the server after the first frontend build. For PostgreSQL, Nginx and pro
 
 - Portrait-led hero with the requested role rotation and a pause control.
 - About, original interactive workspace, four project cards/dialogs/full case studies, leadership, skills, earned credentials, GitHub activity and contact.
+- Custom geometric AP monogram in the header, portrait caption, footer, contact panel and browser icon.
 - Fixed glass navigation, a mobile menu, dark/light/auto themes and back-to-top navigation.
 - Keyboard-accessible native dialogs with Escape dismissal and focus restoration. Links and full case studies remain usable without JavaScript.
 - One small violet dot cursor with a hover state; native pointers on touch devices and with reduced motion.
@@ -48,7 +49,7 @@ The verified project is **Resolve – AI Resume Analyzer**; no RESQ Grid project
 
 ## Maintain content and résumé
 
-Edit `content/portfolio.json` for shared facts, project descriptions and résumé bullets. The existing one-page résumé remains at `/resume`, with `/resume/download` serving the same PDF. Install `reportlab>=4.4,<5` and run `python scripts/build_resume.py` to rebuild it. Review page count, extracted text and links after editing.
+Edit `content/portfolio.json` for shared facts, project descriptions and résumé bullets. The one-page résumé opens directly as a full-window inline PDF at `/resume` in a new tab, with `#view=Fit` requesting whole-page fitting. `/resume/download` serves the same PDF as an attachment. Static previews link directly to `media/resume.pdf`, without an HTML or iframe wrapper. Install `reportlab>=4.4,<5` and run `python scripts/build_resume.py` to rebuild it. Review page count, extracted text and links after editing.
 
 The optimized portrait is derived from the existing photograph; the original is retained. `python scripts/social.py` creates the self-hosted social card. No generated or substitute portrait is used.
 

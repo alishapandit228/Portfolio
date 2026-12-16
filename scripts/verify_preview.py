@@ -14,7 +14,7 @@ MANIFEST = "preview-manifest.json"
 HERO = "I build software that solves real-world problems."
 REQUIRED = {
     "index.html", "site.css", "site.js", "redesign.js", "theme.js",
-    "art/alisha-pandit.webp", "media/resume.pdf", "resume.html",
+    "art/alisha-pandit.webp", "art/ap-monogram.svg", "art/ui.svg", "media/resume.pdf",
     "projects-deployhub.html", "projects-labquest.html",
     "projects-ai-resume-analyser.html", "projects-arogya-caller.html",
 }
@@ -141,6 +141,8 @@ def verify_browser(url, local_root):
                    if response.status >= 400 else None)
         navigate(page, url)
         expect(page.get_by_role("heading", name=HERO, exact=True)).to_be_visible()
+        expect(page.locator('use[href="art/ui.svg#cloud"]')).to_have_count(0)
+        expect(page.locator('.brand use')).to_have_attribute("href", "art/ui.svg#ap")
         page.locator("#theme").select_option("night")
         expect(page.locator("body")).to_have_css("background-color", "rgb(17, 18, 24)")
         portrait = page.get_by_role("img", name="Alisha Pandit", exact=True)
@@ -161,11 +163,11 @@ def verify_browser(url, local_root):
 
         navigate(page, url)
         with page.expect_popup() as popup:
-            page.locator('.actions a[href="resume.html"]').click()
+            page.locator('.actions a[href="media/resume.pdf#view=Fit"]').click()
         resume = popup.value
         resume.wait_for_load_state("networkidle")
-        expect(resume.locator("iframe")).to_have_attribute("src", "media/resume.pdf")
-        expect(resume.locator("a[download]")).to_have_attribute("href", "media/resume.pdf")
+        expect(resume).to_have_url(urljoin(base, "media/resume.pdf#view=Fit"))
+        expect(resume.locator("iframe")).to_have_count(0)
         pdf = resume.request.get(urljoin(base, "media/resume.pdf"))
         assert pdf.ok and pdf.headers["content-type"].startswith("application/pdf")
         assert pdf.body() == (local_root / "media/resume.pdf").read_bytes()

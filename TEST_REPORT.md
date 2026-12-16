@@ -111,3 +111,13 @@ The selected workspace remains read-only. Work and verification used the same re
 - Rebuilt and visually inspected the résumé: one A4 page, selectable text, six URI annotations, CGPA 7.54 retained, removed internship absent.
 - Initial local browser run began before the frontend assets existed; restarting the server after the build resolved its missing optional-scene route. The full rerun passed.
 - Git diff reviewed; backend routes, real project links and existing preview integrity checks preserved. Production deployment is not asserted by these local checks.
+
+
+## AP monogram and full-window résumé
+
+- Replaced every cloud branding icon (header, portrait caption, footer and contact panel) with a custom geometric AP monogram. Updated the SVG sprite, new dedicated browser icon and legacy favicon. Refreshed documentation screenshots. The violet dot cursor remains unchanged.
+- `/resume` now serves the same PDF directly with `application/pdf` and inline Content-Disposition. Every résumé link retains `target="_blank"` and `rel="noopener noreferrer"`; no portfolio wrapper or iframe remains. `#view=Fit` requests that the PDF viewer fit the whole page. Download behavior, path validation and privacy-aware view tracking are preserved.
+- The static exporter maps résumé links directly to `media/resume.pdf`. Preview integrity validation now requires the AP monogram and icon sprite alongside the PDF, and checks the actual direct-PDF popup. All-file hash verification is retained.
+- Backend/preview tests: 20 passed and 16 subtests passed. Frontend test: 1 passed. TypeScript and production Vite build passed; existing optional-scene chunk-size warning remains.
+- Full app Chromium suite passed, including the actual new résumé tab, PDF bytes/download, dialogs, violet cursor, desktop/mobile layouts, navigation and no-JavaScript fallback. Separately tested the relative-base static export: AP branding, direct PDF popup, all four project pages, mobile navigation, no browser errors and no broken assets passed.
+- Visually inspected desktop/mobile AP branding and the résumé in its own browser tab; the portfolio remains in the original tab. Production deployment is not inferred from local tests.

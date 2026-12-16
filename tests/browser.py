@@ -25,10 +25,10 @@ if __name__ == '__main__':
         page.evaluate('document.fonts.ready')
         page.screenshot(path=out/'desktop.png',animations='disabled')
         with page.expect_popup() as popup:
-            page.locator('.actions a[href="/resume"]').click()
+            page.locator('.actions a[href="/resume#view=Fit"]').click()
         resume=popup.value;resume.wait_for_load_state()
-        expect(resume).to_have_url(base+'/resume')
-        expect(resume.locator('iframe')).to_have_attribute('src','/assets/media/resume.pdf')
+        expect(resume).to_have_url(base+'/resume#view=Fit')
+        expect(resume.locator('iframe')).to_have_count(0)
         view=resume.request.get(base+'/assets/media/resume.pdf')
         download=resume.request.get(base+'/resume/download')
         assert view.ok and view.body().startswith(b'%PDF-')

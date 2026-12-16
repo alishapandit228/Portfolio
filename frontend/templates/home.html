@@ -18,7 +18,7 @@
 <p class="hero-description">Information Science &amp; Engineering student connecting thoughtful interfaces, reliable backends, and the systems behind them.</p>
 <div class="actions">
 <a class="btn primary" href="#projects">Explore projects {{ arrow() }}</a>
-<a class="btn" href="/resume" target="_blank" rel="noopener noreferrer">View résumé {{ icon('file',17) }}</a>
+<a class="btn" href="/resume#view=Fit" target="_blank" rel="noopener noreferrer">View résumé {{ icon('file',17) }}</a>
 <a class="text-link" href="#contact">Let’s connect {{ arrow() }}</a>
 </div>
 <div class="hero-socials">
@@ -44,7 +44,7 @@
 <span class="line-dot">
 </span>
 <span>Alisha Pandit<small>{{ p.tagline }}</small>
-</span>{{ icon('cloud',26) }}</figcaption>
+</span>{{ icon('ap',26) }}</figcaption>
 </figure>
 <div class="hero-bottom">
 <span>SOFTWARE · SYSTEMS · A LITTLE WONDER</span>
@@ -63,7 +63,7 @@
 <div class="about-grid">
 <div class="about-copy">
 <p class="large-copy">{{ p.intro }}</p>
-<a class="text-link" href="/resume" target="_blank" rel="noopener noreferrer">A little more about me {{ arrow() }}</a>
+<a class="text-link" href="/resume#view=Fit" target="_blank" rel="noopener noreferrer">A little more about me {{ arrow() }}</a>
 </div>
 <div class="about-notes glass">
 <span class="tiny-label">CURRENT CHAPTER</span>
@@ -268,7 +268,7 @@
 <div class="hero-socials">
 <a href="{{ p.linkedin }}">{{ icon('linkedin',18) }} LinkedIn {{ arrow() }}</a>
 <a href="{{ p.github }}">{{ icon('github',18) }} GitHub {{ arrow() }}</a>
-<a href="/resume" target="_blank" rel="noopener noreferrer">Résumé {{ arrow() }}</a>
+<a href="/resume#view=Fit" target="_blank" rel="noopener noreferrer">Résumé {{ arrow() }}</a>
 </div>
 </div>{% if mail_ready %}<form id="contact-form">
 <h3>Drop me a note.</h3>
@@ -285,7 +285,7 @@
 <button type="submit" class="btn primary">Send message {{ arrow() }}</button>
 <p role="status">
 </p>{% if not mail_ready %}</fieldset>{% endif %}</form>{% else %}<aside class="contact-direct">
-<span class="contact-cloud" aria-hidden="true">{{ icon('cloud',55) }}</span>
+<span class="contact-monogram" aria-hidden="true">{{ icon('ap',55) }}</span>
 <p class="tiny-label">A DIRECT CONNECTION</p>
 <h3>Good conversations.<br>
 <em>Better possibilities.</em>

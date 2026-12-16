@@ -94,13 +94,21 @@ def article(request:Request,slug:str):
     return render(request,item["title"],article=item,kicker="FIELD NOTE",related=related[:3],desc=item["summary"])
 
 @app.get("/resume")
-def resume(request:Request):return render(request,"Professional résumé",mode="resume",kicker=P["name"].upper())
+def resume(request:Request):
+    path=resume_path()
+    svc.record(request,"view","/resume")
+    return FileResponse(path, filename="Alisha-Pandit-Resume.pdf",
+                        media_type="application/pdf", content_disposition_type="inline")
 
-@app.get("/resume/download")
-def resume_download(request:Request):
+def resume_path():
     if not P["resume"] or not P["resume"].startswith("/assets/"):raise HTTPException(404)
     path=(PUBLIC/P["resume"].removeprefix("/assets/")).resolve()
     if not path.is_relative_to(PUBLIC) or not path.is_file():raise HTTPException(404)
+    return path
+
+@app.get("/resume/download")
+def resume_download(request:Request):
+    path=resume_path()
     svc.record(request,"download","/resume/download")
     return FileResponse(path,filename="Alisha-Pandit-Resume.pdf",media_type="application/pdf")
 

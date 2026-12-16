@@ -79,7 +79,7 @@ class PortfolioTests(unittest.TestCase):
         asyncio.run(check())
     def test_resume_opens_in_new_tab_and_legacy_certificate_routes_stay_removed(self):
         home=self.client.get("/").text
-        self.assertIn('href="/resume" target="_blank" rel="noopener noreferrer"',home)
+        self.assertIn('href="/resume#view=Fit" target="_blank" rel="noopener noreferrer"',home)
         self.assertIn("Alisha Pandit",home)
         self.assertNotIn("Girl in the Cloud",home)
         self.assertNotIn("Thiranex",home)
@@ -95,9 +95,14 @@ class PortfolioTests(unittest.TestCase):
         self.assertNotIn("Certificates",home)
         self.assertNotIn("/certificates/",self.client.get("/sitemap.xml").text)
         self.assertEqual(self.client.get("/certificates/0").status_code,404)
-        resume=self.client.get("/resume").text
-        self.assertIn('href="/assets/media/resume.pdf" target="_blank" rel="noopener noreferrer"',resume)
-        self.assertIn('src="/assets/media/resume.pdf"',resume)
+        resume=self.client.get("/resume")
+        self.assertEqual(resume.headers["content-type"],"application/pdf")
+        self.assertTrue(resume.headers["content-disposition"].startswith("inline;"))
+        self.assertTrue(resume.content.startswith(b"%PDF-"))
+        self.assertEqual(resume.content,self.client.get("/assets/media/resume.pdf").content)
+        self.assertNotIn("/art/ui.svg#cloud",home)
+        self.assertIn("/art/ui.svg#ap",home)
+        self.assertIn('/art/ap-monogram.svg',home)
         download=self.client.get("/resume/download")
         self.assertEqual(download.status_code,200)
         self.assertEqual(download.headers["content-type"],"application/pdf")

@@ -24,7 +24,7 @@ for script in ("theme.js", "site.js", "redesign.js"):
 css = (public / "site.css").read_text().replace("url(/art/", "url(art/")
 (out / "site.css").write_text(css)
 
-paths = ["/", "/blog", "/resume", "/status"]
+paths = ["/", "/blog", "/status"]
 paths += ["/projects/" + p["slug"] for p in P["projects"]]
 paths += ["/blog/" + p["slug"] for p in posts()]
 pages = {p: p.strip("/").replace("/", "-") + ".html" for p in paths}
@@ -41,7 +41,7 @@ with TestClient(app) as client:
                 if not url.startswith("/"):
                     continue
                 target = urlsplit(url)
-                location = P["resume"].removeprefix("/assets/") if target.path == "/resume/download" else pages.get(target.path, target.path.removeprefix("/assets/").lstrip("/"))
+                location = P["resume"].removeprefix("/assets/") if target.path in ("/resume", "/resume/download") else pages.get(target.path, target.path.removeprefix("/assets/").lstrip("/"))
                 node[attr] = location + ("#" + target.fragment if target.fragment else "")
         form = page.select_one("#contact-form")
         if form:
