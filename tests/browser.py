@@ -7,7 +7,7 @@ if __name__ == '__main__':
     base=os.getenv('BASE_URL','http://localhost:8000').rstrip('/')
     out=Path('test-results');out.mkdir(exist_ok=True)
     with sync_playwright() as runner:
-        browser=runner.chromium.launch(executable_path=os.getenv('CHROME_PATH'),args=['--enable-unsafe-swiftshader'])
+        browser=runner.chromium.launch(channel='chromium',executable_path=os.getenv('CHROME_PATH'),args=['--enable-unsafe-swiftshader'])
         page=browser.new_page(viewport={'width':1440,'height':1000})
         errors=[];failed_assets=[]
         page.on('pageerror',lambda error:errors.append(str(error)))
@@ -26,9 +26,13 @@ if __name__ == '__main__':
         page.screenshot(path=out/'desktop.png',animations='disabled')
         with page.expect_popup() as popup:
             page.locator('.actions a[href="/resume#view=Fit"]').click()
-        resume=popup.value;resume.wait_for_load_state()
+        resume=popup.value;resume.wait_for_load_state("networkidle")
         expect(resume).to_have_url(base+'/resume#view=Fit')
         expect(resume.locator('iframe')).to_have_count(0)
+        viewer=next((frame for frame in resume.frames if frame.url.startswith('chrome-extension://')),None)
+        if viewer is None:
+            viewer=resume.wait_for_event('framenavigated',predicate=lambda frame:frame.url.startswith('chrome-extension://'))
+        expect(viewer.locator('pdf-viewer')).to_be_visible()
         view=resume.request.get(base+'/assets/media/resume.pdf')
         download=resume.request.get(base+'/resume/download')
         assert view.ok and view.body().startswith(b'%PDF-')

@@ -133,7 +133,7 @@ def verify_browser(url, local_root):
     output = Path("preview-verification")
     output.mkdir(exist_ok=True)
     with sync_playwright() as runner:
-        browser = runner.chromium.launch()
+        browser = runner.chromium.launch(channel="chromium")
         context = browser.new_context(viewport={"width": 1440, "height": 1000}, reduced_motion="reduce")
         page = context.new_page()
         page.on("pageerror", lambda error: errors.append(str(error)))
@@ -168,6 +168,10 @@ def verify_browser(url, local_root):
         resume.wait_for_load_state("networkidle")
         expect(resume).to_have_url(urljoin(base, "media/resume.pdf#view=Fit"))
         expect(resume.locator("iframe")).to_have_count(0)
+        viewer=next((frame for frame in resume.frames if frame.url.startswith('chrome-extension://')),None)
+        if viewer is None:
+            viewer=resume.wait_for_event('framenavigated',predicate=lambda frame:frame.url.startswith('chrome-extension://'))
+        expect(viewer.locator('pdf-viewer')).to_be_visible()
         pdf = resume.request.get(urljoin(base, "media/resume.pdf"))
         assert pdf.ok and pdf.headers["content-type"].startswith("application/pdf")
         assert pdf.body() == (local_root / "media/resume.pdf").read_bytes()
