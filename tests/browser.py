@@ -17,6 +17,10 @@ if __name__ == '__main__':
         expect(page.get_by_role('heading',name='Alisha Pandit.',exact=True)).to_be_visible()
         expect(page.get_by_role('heading',name='I build software that solves real-world problems.')).to_be_visible()
         expect(page.locator('.cursor')).to_have_count(1)
+        expect(page.locator('.cursor svg')).to_have_count(0)
+        assert 'Girl in the Cloud' not in page.locator('body').inner_text()
+        assert 'Thiranex' not in page.locator('body').inner_text()
+        expect(page.locator('#experience')).to_contain_text('GID: 18447')
         expect(page.locator('#blog')).to_have_count(0)
         page.evaluate('document.fonts.ready')
         page.screenshot(path=out/'desktop.png',animations='disabled')
@@ -52,6 +56,8 @@ if __name__ == '__main__':
             page.mouse.move(45+width%11,130+width%13)
             expect(page.locator('.cursor')).to_be_visible()
             assert page.locator('body').evaluate('el=>getComputedStyle(el).cursor')=='none'
+            assert page.locator('.cursor').evaluate('el=>getComputedStyle(el).backgroundColor')=='rgb(192, 173, 255)'
+            assert page.locator('.cursor').evaluate('el=>getComputedStyle(el).pointerEvents')=='none'
         page.set_viewport_size({'width':1440,'height':1000})
         page.goto(base+'/#home')
         initial=page.locator('#animated-role').inner_text()

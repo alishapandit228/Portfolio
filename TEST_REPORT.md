@@ -83,7 +83,7 @@ Verified against main commit 213eafae7a78fe14d100c62f791fab758081f3fd before edi
 
 The selected workspace remains read-only. Tests and builds used the same existing repository in temporary memory storage with unchanged dependency versions and writable Vite caches. Publication uses the authorized GitHub integration; no new remote repository is created.
 
-## Full Girl in the Cloud redesign
+## Full Alisha Pandit redesign
 
 Baseline: main commit 2cf5e67c8846ac6452faf40271642155f66e5e5b, including its glassmorphism polish. Reviewed both repositories’ active structure/markup/styles/scripts. The actual backend is FastAPI/Jinja, not Flask; it is preserved. No Next.js migration, reference-code transplant or new runtime dependency.
 
@@ -98,3 +98,16 @@ Baseline: main commit 2cf5e67c8846ac6452faf40271642155f66e5e5b, including its gl
 - The local live GitHub endpoint returned 503 because upstream access was unavailable. The truthful fallback/profile link works. Calendar rendering is verified using isolated test data; a server-side GITHUB_TOKEN is needed for live calendar data. SMTP delivery is not configured; the UI uses a working email action rather than a disabled form.
 
 The selected workspace remains read-only. Work and verification used the same repository in temporary memory storage. Publication uses the authorized integration; no new repository is created. No live deployment is claimed by these results.
+
+
+## Personal identity and cursor update
+
+- Removed the previous portfolio brand from the header, footer, hero caption, browser title, sharing image generator and current identity documentation. Repository URLs and deployment resource names are retained for compatibility.
+- Removed the previous internship entry from shared content, the site and the generated résumé; IEEE/Google leadership and HackBite achievement remain in a responsive two-column layout.
+- Replaced the cloud-shaped cursor with one 8px violet dot and a 13px interactive hover state. Pointer events remain disabled on the cursor; native fallback remains on touch, reduced motion, blur and embedded documents.
+- Backend and preview unit tests: 20 passed, 16 subtests passed. Frontend Vitest: 1 passed. TypeScript check and Vite production build passed; existing optional Three.js chunk-size warning remains.
+- Chromium regression suite passed: project dialogs/focus, one cursor at 1440px/650px, résumé popup/download, themes, original 3D controls, project navigation, contact fallback, mobile menu, overflow and no-JavaScript fallback. No page errors or broken assets in the suite.
+- Additional browser check passed for violet color, hover sizing, non-intercepting pointer behavior and desktop reduced-motion fallback. Desktop/mobile leadership layouts and the updated hero were visually inspected. Documentation screenshots refreshed.
+- Rebuilt and visually inspected the résumé: one A4 page, selectable text, six URI annotations, CGPA 7.54 retained, removed internship absent.
+- Initial local browser run began before the frontend assets existed; restarting the server after the build resolved its missing optional-scene route. The full rerun passed.
+- Git diff reviewed; backend routes, real project links and existing preview integrity checks preserved. Production deployment is not asserted by these local checks.

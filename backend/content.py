@@ -16,7 +16,7 @@ if not P.get("portrait") and (ROOT / "frontend/public/art" / portrait_filename).
     P["portrait"] = f"/art/{portrait_filename}"
 
 NAV=[
-("about","About",""),("projects","Projects",""),("experience","Experience",""),
+("about","About",""),("projects","Projects",""),("experience","Leadership",""),
 ("skills","Skills",""),("certifications","Credentials",""),("github","Activity",""),
 ("blog","Journal",""),("contact","Contact","")]
 def code(source,lang,*_):

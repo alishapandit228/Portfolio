@@ -80,7 +80,10 @@ class PortfolioTests(unittest.TestCase):
     def test_resume_opens_in_new_tab_and_legacy_certificate_routes_stay_removed(self):
         home=self.client.get("/").text
         self.assertIn('href="/resume" target="_blank" rel="noopener noreferrer"',home)
-        self.assertIn("ALISHA",home)
+        self.assertIn("Alisha Pandit",home)
+        self.assertNotIn("Girl in the Cloud",home)
+        self.assertNotIn("Thiranex",home)
+        self.assertNotIn("WORK EXPERIENCE",home)
         self.assertIn("Pandit.",home)
         self.assertIn("IEEE ITS Student Branch",home)
         self.assertIn("Vice Chair",home)

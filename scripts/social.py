@@ -13,7 +13,7 @@ def generate():
         try:return ImageFont.truetype(name,size)
         except OSError:return ImageFont.load_default(size=size)
     ink='#f0eff8';accent='#c0adff';muted='#aaaabb';cyan='#90d8dc'
-    draw.text((80,65),'GIRL IN THE CLOUD',font=font('DejaVuSans.ttf',19),fill=accent)
+    draw.text((80,65),'SOFTWARE DEVELOPER',font=font('DejaVuSans.ttf',19),fill=accent)
     draw.text((75,155),'Alisha',font=font('DejaVuSans.ttf',100),fill=ink)
     draw.text((75,270),'Pandit.',font=font('DejaVuSerif-Italic.ttf',112),fill=accent)
     draw.text((82,452),'Software. Systems. A little wonder.',font=font('DejaVuSans.ttf',24),fill=ink)

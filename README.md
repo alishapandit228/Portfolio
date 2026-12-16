@@ -1,4 +1,4 @@
-# Alisha Pandit · Girl in the Cloud
+# Alisha Pandit · Developer Portfolio
 
 A personal developer portfolio with an orbital visual identity: charcoal surfaces, lavender typography, a restrained cyan glow, and Alisha’s real portrait. The site introduces verified software projects, experience, learning and credentials without invented metrics or deployment claims.
 
@@ -38,9 +38,10 @@ Restart the server after the first frontend build. For PostgreSQL, Nginx and pro
 ## Explore
 
 - Portrait-led hero with the requested role rotation and a pause control.
-- About, original interactive workspace, four project cards/dialogs/full case studies, experience/leadership, skills, earned credentials, GitHub activity and contact.
+- About, original interactive workspace, four project cards/dialogs/full case studies, leadership, skills, earned credentials, GitHub activity and contact.
 - Fixed glass navigation, a mobile menu, dark/light/auto themes and back-to-top navigation.
 - Keyboard-accessible native dialogs with Escape dismissal and focus restoration. Links and full case studies remain usable without JavaScript.
+- One small violet dot cursor with a hover state; native pointers on touch devices and with reduced motion.
 - Reduced-motion support and an honest fallback when external GitHub data or email delivery is unavailable.
 
 The verified project is **Resolve – AI Resume Analyzer**; no RESQ Grid project was substituted without evidence. DeployHub is a local platform, LabQuest’s secure sandbox acceptance is pending, and Arogya Caller’s source stays unlinked.

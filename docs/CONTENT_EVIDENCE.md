@@ -2,7 +2,7 @@
 
 The owner confirmed the existing résumé PDF is current. Education values are preserved: CGPA 7.54, Class XII 70%, Class X 82%. No newer official transcript was supplied. The owner confirmed both OCI 2025 Foundations Associate and IBM AI Fundamentals; certificate IDs and completion dates were not supplied.
 
-Thiranex title, dates and certificate ID come from the original résumé. No task documentation was available, so no duties, technologies or impact metrics were added.
+The owner requested removal of the previous internship entry from the site, shared content and generated résumé. Leadership roles and the achievement remain.
 
 Project implementation review (public repositories):
 - [DeployHub](https://github.com/alishapandit228/DeployHub/tree/239dc6f247a5b6dd5ded12fadaf792d9b8c61863)
@@ -24,7 +24,7 @@ Blog promotion and its dock link appear only when a real article is published. D
 
 ## SDE positioning review
 
-The latest SDE request supersedes the earlier cloud-first headline. The cloud artwork, tagline, contact handling, single cloud cursor, existing roles, achievement and accurate education values are preserved.
+The latest SDE request supersedes the earlier cloud-first headline. The cloud artwork, tagline, contact handling, single violet dot cursor, existing roles, achievement and accurate education values are preserved.
 
 C++ practice is supported by the public [DSA repository](https://github.com/alishapandit228/dsa), including map-based Two Sum and binary search in a rotated array. No solved-problem count or performance claim is added. Python/FastAPI, React, SQL/PostgreSQL and local Docker usage are supported by project implementation. Java remains basic familiarity. OOP/DBMS are labelled familiarity; OS and Computer Networks are learning areas. Kubernetes, Terraform and AWS are not added.
 

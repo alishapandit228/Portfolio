@@ -43,7 +43,7 @@
 <figcaption>
 <span class="line-dot">
 </span>
-<span>GIRL IN THE CLOUD<small>{{ p.tagline }}</small>
+<span>Alisha Pandit<small>{{ p.tagline }}</small>
 </span>{{ icon('cloud',26) }}</figcaption>
 </figure>
 <div class="hero-bottom">
@@ -137,28 +137,18 @@
 <div class="wrap" data-reveal>
 <div class="section-heading">
 <div>
-<p class="eyebrow">03 / EXPERIENCE &amp; COMMUNITY</p>
+<p class="eyebrow">03 / LEADERSHIP &amp; COMMUNITY</p>
 <h2>Beyond <em>the editor.</em>
 </h2>
 </div>
 <p>Building my skills.<br>Contributing beyond my own projects.</p>
 </div>
-<div class="experience-layout">
-<article class="experience-primary glass">
-<span class="tiny-label">WORK EXPERIENCE</span>
-<h3>{{ p.experience.title }}</h3>
-<p class="organization">{{ p.experience.organization }}</p>
-<p class="dates">{{ p.experience.dates }}</p>
-<p>{{ p.experience.detail }}</p>
-<span class="tiny-label">WEB DEVELOPMENT · INTERNSHIP</span>
-</article>
-<div class="leadership-list">{% for role in p.roles %}<article class="leadership-card">
+<div class="leadership-list leadership-grid">{% for role in p.roles %}<article class="leadership-card">
 <span class="role-mark">{{ 'G' if role.organization=='Google' else 'IEEE' }}</span>
 <div>
 <span class="tiny-label">{{ role.organization }}</span>
 <h3>{{ role.position }}</h3>{% if role.detail %}<p>{{ role.detail }}</p>{% endif %}</div>
 </article>{% endfor %}</div>
-</div>
 <div id="achievements" class="achievement glass">
 <div class="award-mark">{{ icon('star',32) }}</div>
 <div>

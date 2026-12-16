@@ -52,9 +52,6 @@ def build():
         block=[para(label)]
         for line in p['resume_bullets']:block.append(para('- '+escape(line)))
         story.append(KeepTogether(block))
-    section('EXPERIENCE');e=d['experience']
-    add('<b>'+escape(e['title']+' | '+e['organization'])+'</b> | '+escape(e['dates']))
-    add(escape(e['detail'])+' Internship certificate: '+escape(e['certificate'])+'.')
     section('LEADERSHIP & ACHIEVEMENTS')
     add('Google Student Ambassador - GID 18447 | IEEE ITS Student Branch Chapter Vice Chair')
     add('HackBite 4.0 - Top 5 Finalist | Global Institute of Technology')

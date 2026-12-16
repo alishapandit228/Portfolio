@@ -42,7 +42,7 @@ def build_manifest(root, source_revision):
 
 def fetch(url):
     request = Request(url, headers={
-        "User-Agent": "Girl-in-the-Cloud-preview-verifier",
+        "User-Agent": "Alisha-Pandit-preview-verifier",
         "Accept-Encoding": "identity",
     })
     with urlopen(request, timeout=25) as response:
@@ -197,7 +197,7 @@ def diagnose_release(url, local_root):
         for name in ("blog.html", "index.html", "site.css"):
             target = urljoin(base.replace("raw.githack.com", host), name)
             try:
-                request = Request(target, headers={"User-Agent": "Girl-in-the-Cloud-preview-verifier",
+                request = Request(target, headers={"User-Agent": "Alisha-Pandit-preview-verifier",
                                                    "Accept-Encoding": "identity"})
                 with urlopen(request, timeout=15) as response:
                     body = response.read()

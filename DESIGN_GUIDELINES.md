@@ -1,8 +1,8 @@
-# Girl in the Cloud · Design system
+# Alisha Pandit · Design system
 
 ## Identity
 
-Alisha Pandit is the primary hero identity. Girl in the Cloud is the portfolio brand. The tagline remains “Soft aesthetics. Strong architecture.” The existing photograph, original project facts, résumé and optional interactive desk/atlas are preserved.
+Alisha Pandit is the portfolio identity throughout the hero, navigation, footer and sharing metadata. The tagline remains “Soft aesthetics. Strong architecture.” The existing photograph, original project facts, résumé and optional interactive desk/atlas are preserved.
 
 The reference repository was reviewed for hierarchy, editorial composition, project exploration and interaction patterns. Its markup, styles and assets were not copied into this implementation. The portrait orbit, custom technical sketches, violet/cyan palette and shared Jinja case-study components form this portfolio’s own design.
 
@@ -18,7 +18,7 @@ Glass is concentrated in the fixed header and portrait caption. Most cards use o
 - Reduced-motion preferences disable decorative animation, role rotation, custom cursor and smooth scrolling. A pause control freezes decorative motion, including the optional animated atlas. Background movement pauses when the document is hidden.
 - The mobile menu supports Escape, outside dismissal and inert hidden links. Desktop navigation retains normal links.
 - Native modal dialogs trap focus, close with Escape and restore their trigger. The same Jinja case-study content supports standalone routes and no-JavaScript links.
-- The single cloud cursor moves into the top-layer dialog when needed; touch, reduced-motion and embedded PDF viewing retain native behavior.
+- The single violet dot cursor moves into the top-layer dialog when needed; touch, reduced-motion and embedded PDF viewing retain native behavior.
 - Use visible focus rings, semantic headings, descriptive labels, real link targets and sufficient text contrast. Key palette text combinations exceed 4.5:1 in both themes.
 - Header and portrait glass fall back to solid surfaces with reduced-transparency preferences. Orbit artwork is clipped within the hero rather than hiding page overflow.
 

@@ -1,4 +1,4 @@
-/* Girl in the Cloud — a quiet, orbital design system. */
+/* Alisha Pandit — a quiet, orbital design system. */
 :root {
   color-scheme:dark;
   --bg:#111218;
@@ -1051,33 +1051,10 @@ button.text-link {
   background:linear-gradient(110deg,color-mix(in srgb,var(--sheet) 40%,transparent),transparent);
   border-block:1px solid var(--line)
 }
-.experience-layout {
+.leadership-grid {
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:60px;
-  align-items:center
-}
-.experience-primary {
-  padding:30px
-}
-.experience-primary h3 {
-  margin:20px 0 8px;
-  font-size:27px
-}
-.organization {
-  font-size:18px;
-  color:var(--accent)
-}
-.dates {
-  font-size:11px;
-  margin:20px 0 12px
-}
-.experience-primary>p:not(.organization) {
-  font-size:12px
-}
-.experience-primary>.tiny-label:last-child {
-  display:block;
-  margin-top:28px
+  gap:40px
 }
 .leadership-card {
   display:flex;
@@ -1087,7 +1064,7 @@ button.text-link {
   border-bottom:1px solid var(--line)
 }
 .leadership-card:first-child {
-  padding-top:5px
+  padding-top:25px
 }
 .leadership-card h3 {
   font-size:21px;
@@ -1476,20 +1453,18 @@ footer>a:last-child {
   left:0;
   top:0;
   display:none;
-  font-size:16px;
-  color:var(--accent);
-  filter:drop-shadow(0 2px 4px #0005);
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#c0adff;
+  box-shadow:0 0 0 1px #11121855;
   will-change:transform;
-  transition:font-size .14s ease,color .14s ease
-}
-.cursor svg {
-  display:block;
-  width:1.5em;
-  height:1.125em
+  transition:width .14s ease,height .14s ease,box-shadow .14s ease
 }
 .cursor.is-hover {
-  font-size:21px;
-  color:var(--cyan)
+  width:13px;
+  height:13px;
+  box-shadow:0 0 0 4px #c0adff33
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   html[data-custom-cursor=true],html[data-custom-cursor=true] * {
@@ -1896,8 +1871,8 @@ html[data-motion=paused] {
   .project h3 {
     font-size:22px
   }
-  .experience-layout {
-    gap:35px
+  .leadership-grid {
+    gap:25px
   }
   .leadership-card {
     gap:13px
@@ -2208,12 +2183,9 @@ html[data-motion=paused] {
   .project-dialog p,.case-content li {
     font-size:12px
   }
-  .experience-layout {
+  .leadership-grid {
     grid-template-columns:1fr;
-    gap:30px
-  }
-  .experience-primary {
-    padding:27px
+    gap:0
   }
   .leadership-card h3 {
     font-size:20px

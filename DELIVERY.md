@@ -1,4 +1,4 @@
-# Girl in the Cloud · Delivery
+# Alisha Pandit · Delivery
 
 Alisha Pandit’s existing FastAPI/Jinja portfolio now uses a dark charcoal, lavender and cyan visual identity. The redesign is inspired by the reference portfolio’s editorial hierarchy and project exploration, with original templates, illustrations and interaction code.
 
@@ -7,7 +7,7 @@ Alisha Pandit’s existing FastAPI/Jinja portfolio now uses a dark charcoal, lav
 - Fixed glass navigation and responsive mobile menu with Escape/outside dismissal.
 - Name-led portrait hero, requested statement, five animated interest labels, résumé/projects/contact actions and social links.
 - About and education, the original optional interactive workspace, and four real project cards with native quick-view dialogs and standalone case studies.
-- Existing internship, IEEE/Google roles, HackBite achievement, honest skill levels and two confirmed credentials.
+- IEEE/Google leadership roles, HackBite achievement, honest skill levels and two confirmed credentials.
 - Cached GitHub data, a token-enabled contribution calendar and curated source links, with honest unavailable states.
 - Email contact panel when delivery is unconfigured; existing secure form when configured.
 - Theme persistence, back-to-top navigation, reduced-motion support and a pause control.
